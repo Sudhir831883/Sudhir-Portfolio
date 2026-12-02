@@ -1,7 +1,9 @@
 const typingTexts = [
-    "Data Analyst",
-    "Business Analyst",
-    "Data Entry Expert"
+    "Data Analytics",
+    "Business Analytics",
+    "Data Entry Specialist",
+    "Excel Expert",
+    "Power BI Specialist"
 ];
 
 let textIndex = 0;
@@ -140,18 +142,30 @@ document.addEventListener('DOMContentLoaded', () => {
         observer.observe(skillsSection);
     }
 
-    const contactForm = document.getElementById('contactForm');
-    contactForm.addEventListener('submit', (e) => {
-        e.preventDefault();
+   const contactForm = document.getElementById('contactForm');
 
-        const formData = new FormData(contactForm);
-        const name = formData.get('name');
-        const email = formData.get('email');
-        const subject = formData.get('subject');
-        const message = formData.get('message');
+contactForm.addEventListener('submit', async (e) => {
+  e.preventDefault();
 
-        alert(`Thank you ${name}! Your message has been received. I'll get back to you soon!`);
-        contactForm.reset();
+  const formData = new FormData(contactForm);
+
+  try {
+    const response = await fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      body: formData
+    });
+
+    if (response.ok) {
+      alert('✅ Thank you! Your message has been sent successfully.');
+      contactForm.reset();
+    } else {
+      alert('❌ Oops! Something went wrong. Please try again.');
+    }
+  } catch (error) {
+    alert('⚠️ Network error. Please check your internet and try again.');
+  }
+});
+
     });
 
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
@@ -166,4 +180,4 @@ document.addEventListener('DOMContentLoaded', () => {
             }
         });
     });
-});
+
