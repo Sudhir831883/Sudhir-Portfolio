@@ -1,0 +1,324 @@
+/* =====================================================================
+   COMPONENTS.CSS  –  Reusable UI pieces
+   (logo, nav links, theme toggle, buttons, badges, cards, tabs, timeline,
+    inputs, social icons, stat cards, chart card, toast)
+   ===================================================================== */
+
+/* ---------- Logo ---------- */
+.logo { font-family: var(--font-heading); font-weight: 800; font-size: 1.7rem; letter-spacing: -0.02em; color: var(--text-primary); }
+.logo span { color: var(--accent); text-shadow: 0 0 14px var(--accent-glow); }
+
+/* ---------- Nav links ---------- */
+.nav-link {
+  position: relative; display: inline-block;
+  padding: 8px 0; font-size: 0.88rem; font-weight: 500;
+  color: var(--text-primary);
+  transition: color var(--t-fast);
+}
+.nav-link::after {
+  content: ""; position: absolute; left: 50%; bottom: -2px;
+  width: 0; height: 3px; border-radius: 3px;
+  background: var(--accent-gradient);
+  box-shadow: 0 0 12px var(--accent-glow);
+  transform: translateX(-50%);
+  transition: width var(--t-base);
+}
+.nav-link:hover { color: var(--accent); }
+.nav-link.active { color: var(--accent); font-weight: 600; }
+.nav-link.active::after, .nav-link:hover::after { width: 100%; }
+
+/* ---------- Theme toggle (sun / moon pill) ---------- */
+.theme-toggle {
+  display: inline-flex; align-items: center; gap: 2px;
+  height: 36px; padding: 3px;
+  border-radius: var(--radius-pill);
+  background: var(--bg-card);
+  border: 1px solid var(--border-neutral);
+  position: relative;
+}
+.theme-toggle__opt {
+  width: 30px; height: 30px; border-radius: 50%;
+  display: grid; place-items: center;
+  font-size: 0.85rem; color: var(--text-muted);
+  transition: background var(--t-base), color var(--t-base), box-shadow var(--t-base);
+}
+/* Dark mode → sun side is the lit circle (as in design) */
+body:not([data-theme="light"]) .theme-toggle__opt--sun { background: var(--accent-gradient-135); color: #fff; box-shadow: 0 0 14px var(--accent-glow); }
+body[data-theme="light"] .theme-toggle__opt--moon { background: var(--accent-gradient-135); color: #fff; box-shadow: 0 0 14px var(--accent-glow); }
+
+/* ---------- Hamburger (mobile) ---------- */
+.hamburger { display: none; width: 40px; height: 40px; border-radius: 10px; border: 1px solid var(--border-neutral); flex-direction: column; justify-content: center; align-items: center; gap: 5px; }
+.hamburger span { width: 20px; height: 2px; background: var(--text-primary); border-radius: 2px; transition: transform var(--t-base), opacity var(--t-fast); }
+.hamburger.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.hamburger.active span:nth-child(2) { opacity: 0; }
+.hamburger.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 9px;
+  padding: 0 24px; height: 46px;
+  border-radius: var(--radius-pill);
+  font-size: 0.9rem; font-weight: 600; white-space: nowrap;
+  border: 1px solid transparent;
+  transition: transform var(--t-fast), box-shadow var(--t-base), background var(--t-base), border-color var(--t-base), color var(--t-fast);
+}
+.btn--primary { background: var(--accent-gradient); color: var(--text-on-accent); text-shadow: 0 1px 2px rgba(0, 40, 90, 0.35); box-shadow: var(--shadow-btn); }
+.btn--primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px var(--accent-glow); filter: brightness(1.06); }
+.btn--outline { background: rgba(3, 11, 24, 0.55); border-color: var(--border-neutral); color: var(--text-primary); }
+body[data-theme="light"] .btn--outline { background: #fff; }
+.btn--outline:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent); box-shadow: 0 0 20px var(--accent-glow); }
+.btn--block { width: 100%; height: 50px; font-size: 0.95rem; }
+
+/* small outlined pill button (View All…, Live Demo, GitHub, View Credential) */
+.btn-sm {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  height: 34px; padding: 0 16px;
+  border-radius: var(--radius-pill);
+  font-size: 0.78rem; font-weight: 600; white-space: nowrap;
+  border: 1px solid var(--border);
+  background: rgba(3, 11, 24, 0.5);
+  color: var(--text-primary);
+  transition: transform var(--t-fast), background var(--t-base), box-shadow var(--t-base), border-color var(--t-base), color var(--t-fast);
+}
+body[data-theme="light"] .btn-sm { background: #fff; }
+.btn-sm:hover { transform: translateY(-2px); border-color: var(--accent); box-shadow: 0 0 16px var(--accent-glow); background: var(--accent-soft); }
+.btn-sm--accent { color: var(--accent); }
+.btn-sm--wide { width: 100%; }
+
+/* ---------- Hero greeting badge ---------- */
+.hello-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 16px 5px 12px;
+  border-radius: var(--radius-pill);
+  background: rgba(3, 11, 24, 0.7); border: 1px solid var(--border);
+  font-size: 0.85rem; font-weight: 600;
+}
+body[data-theme="light"] .hello-badge { background: #fff; }
+.hello-badge .wave { display: inline-block; transform-origin: 70% 70%; }
+
+.hero__name { font-size: clamp(2.1rem, 6.7cqw, 3.5rem); font-weight: 800; letter-spacing: -0.02em; margin: 14px 0 12px; line-height: 1.05; }
+.hero__role { font-size: clamp(0.8rem, 2.3cqw, 1rem); font-weight: 700; margin-bottom: 14px; white-space: nowrap; }
+.hero__role .sep { margin: 0 4px; }
+.hero__intro { font-size: clamp(0.8rem, 2.05cqw, 0.95rem); color: var(--text-primary); line-height: 1.55; max-width: 44ch; }
+
+/* ---------- Round social icons ---------- */
+.social-btn {
+  width: 34px; height: 34px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 0.9rem;
+  border: 1.5px solid var(--border-neutral);
+  background: rgba(3, 11, 24, 0.5); color: var(--text-primary);
+  transition: transform var(--t-fast), border-color var(--t-base), color var(--t-fast), box-shadow var(--t-base), background var(--t-base);
+}
+body[data-theme="light"] .social-btn { background: #fff; }
+.social-btn:hover { transform: translateY(-3px); border-color: var(--accent); color: var(--accent); box-shadow: 0 0 18px var(--accent-glow); }
+.social-btn--lg { width: 42px; height: 42px; font-size: 1.15rem; border-color: var(--border); }
+
+/* ---------- Hero stat cards ---------- */
+.stat-card {
+  padding: 9px 12px;
+  border-radius: 10px;
+  background: rgba(7, 20, 38, 0.72);
+  border: 1px solid var(--border);
+  -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 0 0 18px rgba(0, 150, 255, 0.12) inset;
+  transition: transform var(--t-base), box-shadow var(--t-base);
+}
+body[data-theme="light"] .stat-card { background: rgba(255, 255, 255, 0.8); }
+.stat-card:hover { transform: translateX(-4px); box-shadow: 0 0 22px var(--accent-glow); }
+.stat-card__num { display: block; font-family: var(--font-heading); font-weight: 700; font-size: 1.3rem; line-height: 1.1; }
+.stat-card__label { display: block; font-size: 0.78rem; color: var(--text-primary); }
+
+/* ---------- Hex portrait frame (SVG) ---------- */
+.hex-frame { width: 100%; height: auto; overflow: visible; filter: drop-shadow(0 0 10px rgba(0, 190, 255, 0.7)); }
+.hex-frame .hex-outer { fill: rgba(0, 110, 255, 0.10); stroke: var(--accent); stroke-width: 2.4; }
+.hex-frame .hex-inner { fill: none; stroke: var(--accent-2); stroke-width: 1.2; opacity: 0.8; }
+.hex-frame .hex-dot { fill: var(--accent); }
+
+/* ---------- Floating analytics chart card ---------- */
+.chart-card {
+  padding: 12px 12px 10px;
+  border-radius: 10px;
+  background: linear-gradient(160deg, rgba(10, 40, 90, 0.95), rgba(4, 18, 44, 0.95));
+  border: 1px solid var(--accent);
+  box-shadow: 0 0 26px rgba(0, 170, 255, 0.5), 0 14px 30px rgba(0, 0, 0, 0.5);
+  transform: perspective(500px) rotateY(-14deg) rotateX(6deg) rotateZ(-4deg);
+  transform-origin: center;
+}
+.chart-card__bars { display: flex; align-items: flex-end; gap: 5px; height: 70px; border-bottom: 1px solid rgba(0, 217, 255, 0.35); }
+.chart-card__bars i { flex: 1; border-radius: 2px 2px 0 0; background: linear-gradient(180deg, #00d9ff, #168bff); box-shadow: 0 0 8px rgba(0, 217, 255, 0.6); transform-origin: bottom; }
+.chart-card__bars i:nth-child(1)  { height: 22%; } .chart-card__bars i:nth-child(2)  { height: 30%; }
+.chart-card__bars i:nth-child(3)  { height: 26%; } .chart-card__bars i:nth-child(4)  { height: 42%; }
+.chart-card__bars i:nth-child(5)  { height: 38%; } .chart-card__bars i:nth-child(6)  { height: 56%; }
+.chart-card__bars i:nth-child(7)  { height: 50%; } .chart-card__bars i:nth-child(8)  { height: 68%; }
+.chart-card__bars i:nth-child(9)  { height: 62%; } .chart-card__bars i:nth-child(10) { height: 82%; }
+.chart-card__bars i:nth-child(11) { height: 76%; } .chart-card__bars i:nth-child(12) { height: 100%; }
+.chart-card__line { display: block; width: 100%; height: 14px; margin-top: 6px; }
+
+/* ---------- Round icon badge used beside section titles ---------- */
+.icon-circle {
+  flex: none; width: 36px; height: 36px; border-radius: 50%;
+  display: grid; place-items: center; font-size: 1rem; color: var(--accent);
+}
+.icon-circle--solid { width: 40px; height: 40px; font-size: 1.05rem; background: var(--accent-gradient-135); color: #fff; box-shadow: 0 0 22px var(--accent-glow); }
+.head-icon { flex: none; font-size: 1.75rem; color: var(--accent); filter: drop-shadow(0 0 10px var(--accent-glow)); width: 40px; text-align: center; }
+.head-icon--sm { font-size: 1.5rem; }
+
+/* ---------- About highlight badges ---------- */
+.pill-badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 6px 16px 6px 8px;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--border);
+  background: rgba(7, 20, 38, 0.6);
+  font-size: 0.85rem; font-weight: 500;
+  transition: transform var(--t-fast), box-shadow var(--t-base), border-color var(--t-base);
+}
+body[data-theme="light"] .pill-badge { background: var(--bg-elevated); }
+.pill-badge i { width: 28px; height: 28px; display: grid; place-items: center; border-radius: 8px; background: var(--accent-soft); color: var(--accent); font-size: 0.95rem; }
+.pill-badge:hover { transform: translateY(-3px); box-shadow: 0 0 20px var(--accent-glow); border-color: var(--accent); }
+
+/* ---------- Timeline (Education) ---------- */
+.timeline { position: relative; padding-left: 24px; display: flex; flex-direction: column; gap: 10px; }
+.timeline::before { content: ""; position: absolute; left: 6px; top: 8px; bottom: 8px; width: 2px; background: linear-gradient(180deg, var(--accent), var(--accent-2)); opacity: 0.7; border-radius: 2px; }
+.timeline__item { position: relative; }
+.timeline__item::before {
+  content: ""; position: absolute; left: -24px; top: 5px;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: var(--bg-card); border: 3px solid var(--accent-2);
+  box-shadow: 0 0 10px var(--accent-glow);
+  transition: transform var(--t-fast), border-color var(--t-fast);
+}
+.timeline__item:hover::before { transform: scale(1.25); border-color: var(--accent); }
+.timeline__title { font-size: 0.88rem; font-weight: 700; font-family: var(--font-primary); color: var(--text-primary); }
+.timeline__meta { font-size: 0.74rem; color: var(--text-secondary); line-height: 1.35; }
+
+/* ---------- Experience ---------- */
+.exp-head {
+  display: flex; align-items: center; gap: 14px;
+  padding: 10px 14px; margin-bottom: 14px;
+  border-radius: 12px;
+  background: linear-gradient(90deg, rgba(22, 139, 255, 0.28), rgba(22, 139, 255, 0.06));
+  border: 1px solid var(--border-soft);
+}
+body[data-theme="light"] .exp-head { background: linear-gradient(90deg, rgba(10, 132, 255, 0.14), rgba(10, 132, 255, 0.03)); }
+.exp-head__icon { flex: none; width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; font-size: 1.15rem; color: var(--accent); background: rgba(3, 11, 24, 0.55); border: 1px solid var(--border); }
+body[data-theme="light"] .exp-head__icon { background: #fff; }
+.exp-head__title { font-size: 0.95rem; font-weight: 700; font-family: var(--font-primary); }
+.exp-head__meta { font-size: 0.74rem; white-space: nowrap; color: var(--text-secondary); }
+
+/* ---------- Cyan-dot bullet list (experience, projects) ---------- */
+.dot-list { display: flex; flex-direction: column; gap: 8px; }
+.dot-list li { position: relative; padding-left: 20px; font-size: 0.78rem; line-height: 1.4; color: var(--text-primary); }
+.dot-list li::before { content: ""; position: absolute; left: 2px; top: 0.42em; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
+.dot-list--lg li { font-size: 0.82rem; }
+
+/* ---------- Skill tabs ---------- */
+.skill-tab {
+  padding: 6px 15px; border-radius: var(--radius-pill);
+  font-size: 0.75rem; font-weight: 500; white-space: nowrap;
+  border: 1px solid var(--border-soft); background: rgba(3, 11, 24, 0.55); color: var(--text-primary);
+  transition: background var(--t-base), color var(--t-fast), box-shadow var(--t-base), border-color var(--t-base), transform var(--t-fast);
+}
+body[data-theme="light"] .skill-tab { background: #fff; }
+.skill-tab:hover { border-color: var(--accent); transform: translateY(-1px); }
+body[data-theme="light"] .skill-tab.active,
+.skill-tab.active { background: var(--accent-gradient); color: #fff; border-color: transparent; }
+.skill-tab.active { background: var(--accent-gradient); color: #fff; border-color: transparent; box-shadow: 0 0 18px var(--accent-glow); font-weight: 600; }
+
+/* Panels: only the active one is displayed */
+.skill-panel { display: none; }
+.skill-panel.active { display: block; }
+
+/* ---------- Skill icon card (all same size) ---------- */
+.skill-card {
+  height: 64px;
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 5px;
+  border-radius: 10px;
+  background: rgba(7, 20, 38, 0.75);
+  border: 1px solid var(--border-soft);
+  font-size: 0.7rem; font-weight: 500; text-align: center; line-height: 1.1;
+  transition: transform var(--t-base), border-color var(--t-base), box-shadow var(--t-base), background var(--t-base);
+}
+body[data-theme="light"] .skill-card { background: var(--bg-elevated); }
+.skill-card img { width: 26px; height: 26px; object-fit: contain; }
+.skill-card:hover { transform: translateY(-4px); border-color: var(--accent); box-shadow: var(--shadow-hover); background: var(--accent-soft); }
+
+/* ---------- Project / Certification card (shared design) ---------- */
+.card {
+  display: flex; flex-direction: column;
+  background: var(--bg-card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  overflow: hidden;
+  transition: transform var(--t-base), box-shadow var(--t-base), border-color var(--t-base), background var(--t-base);
+}
+.card:hover { transform: translateY(-6px); border-color: var(--accent); box-shadow: var(--shadow-hover); }
+.card__thumb { height: 100px; overflow: hidden; border-bottom: 1px solid var(--border-soft); background: var(--bg-elevated); }
+.card__thumb img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.6s var(--ease); }
+.card:hover .card__thumb img { transform: scale(1.06); }
+.card__body { display: flex; flex-direction: column; flex: 1; padding: 12px 12px 14px; }
+.card__title { font-size: 0.98rem; line-height: 1.25; font-weight: 700; margin-bottom: 10px; color: var(--text-primary); }
+.card .dot-list { margin-bottom: 14px; flex: 1; gap: 7px; }
+.card--project .dot-list li { font-size: 0.75rem; }
+
+/* Tech stack badges */
+.tags { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.tag {
+  padding: 4px 11px; border-radius: 8px;
+  font-size: 0.68rem; font-weight: 500;
+  background: rgba(3, 11, 24, 0.7); border: 1px solid var(--border-soft); color: var(--text-primary);
+}
+body[data-theme="light"] .tag { background: var(--bg-elevated); }
+
+/* Action buttons row */
+.card__actions { display: flex; gap: 8px; margin-top: auto; }
+.card__actions .btn-sm { flex: 1; padding: 0 8px; }
+
+/* Certification-only: logo tile + medal */
+.card--cert .card__thumb { position: relative; height: 70px; display: grid; place-items: center; background: var(--bg-logo-tile); }
+.card--cert .card__thumb img { width: auto; height: 38px; max-width: 72%; object-fit: contain; }
+.card--cert:hover .card__thumb img { transform: scale(1.05); }
+.card__medal { position: absolute; top: 8px; right: 10px; color: var(--gold); font-size: 1.15rem; filter: drop-shadow(0 0 6px rgba(245, 183, 59, 0.6)); }
+.card--cert .card__title { font-size: 0.98rem; line-height: 1.25; min-height: 2.5em; margin-bottom: 8px; }
+.card--cert .dot-list { gap: 3px; flex: 0; margin-bottom: 14px; }
+.card--cert .dot-list li { font-size: 0.74rem; }
+.card--cert .card__actions { margin-top: auto; }
+
+/* ---------- Contact items ---------- */
+.contact-item { display: flex; align-items: center; gap: 14px; }
+.contact-item__icon { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--accent-soft); color: var(--accent); font-size: 1rem; border: 1px solid var(--border-soft); }
+.contact-item__label { font-size: 0.82rem; font-weight: 700; }
+.contact-item__value { font-size: 0.78rem; color: var(--text-secondary); word-break: break-word; }
+a.contact-item__value:hover { color: var(--accent); }
+
+/* ---------- Form fields ---------- */
+.field {
+  width: 100%; padding: 12px 14px;
+  font-size: 0.82rem;
+  background: var(--bg-input);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  color: var(--text-primary);
+  transition: border-color var(--t-fast), box-shadow var(--t-base), background var(--t-base);
+}
+.field::placeholder { color: var(--text-primary); opacity: 0.85; }
+.field:hover { border-color: var(--accent); }
+.field:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft), 0 0 18px var(--accent-glow); }
+textarea.field { min-height: 80px; resize: vertical; }
+
+/* ---------- Footer extras ---------- */
+.footer__heart { color: #ff3b4e; margin: 0 2px; }
+.footer__links a { transition: color var(--t-fast); }
+.footer__links a:hover { color: var(--accent); }
+
+/* ---------- Toast (contact form feedback) ---------- */
+.toast {
+  position: fixed; left: 50%; bottom: 28px; z-index: 3000;
+  transform: translate(-50%, 30px); opacity: 0; pointer-events: none;
+  padding: 14px 22px; border-radius: 12px;
+  background: var(--bg-elevated); border: 1px solid var(--accent);
+  box-shadow: 0 10px 40px var(--accent-glow);
+  font-size: 0.9rem; max-width: calc(100vw - 32px);
+  transition: opacity var(--t-base), transform var(--t-base);
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }

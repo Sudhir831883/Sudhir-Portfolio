@@ -1,0 +1,187 @@
+/* =====================================================================
+   LAYOUT.CSS  –  Page structure: navbar, 2-column grid, panels, hero,
+                  about, education/experience row, skills, contact, footer
+   ===================================================================== */
+
+/* ---------- Page wrapper ---------- */
+.page {
+  width: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: var(--gap) var(--page-gutter) 0;
+}
+
+/* ---------- Main 2-column grid (Left: hero/about/edu/exp/skills | Right: projects/certs/contact) ---------- */
+.main-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.05fr);
+  gap: var(--gap);
+  align-items: stretch;   /* both columns end at the same height */
+}
+.col { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
+
+/* Last left panel (Skills) grows so left & right columns finish aligned */
+.col--left > .panel, .col--left > .split-row { flex: 1 1 auto; }
+.col--left > #about, .col--left > #skills { display: flex; flex-direction: column; justify-content: center; }
+.col--right > #contact { flex: 1 1 auto; display: flex; flex-direction: column; }
+.col--right > #contact .contact-body { flex: 1; }
+
+/* Sections get an offset so sticky nav never covers headings */
+.section-anchor { scroll-margin-top: calc(var(--nav-height) + 14px); }
+
+/* ---------- Generic dashboard panel ---------- */
+.panel {
+  position: relative;
+  background: var(--bg-panel);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-panel);
+  padding: 22px 24px;
+  overflow: hidden;
+  transition: background var(--t-base), border-color var(--t-base), box-shadow var(--t-base);
+}
+/* thin top-edge highlight for glass feel */
+.panel::before {
+  content: "";
+  position: absolute; inset: 0 0 auto 0; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.55;
+  pointer-events: none;
+}
+
+/* ---------- Section header (icon + title + subtitle + optional button) ---------- */
+.section-head {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 14px; margin-bottom: 16px;
+}
+.section-head__left { display: flex; align-items: center; gap: 12px; min-width: 0; }
+.section-head__title { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.01em; }
+.section-head__sub { font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px; }
+.section-head--compact { margin-bottom: 14px; }
+.section-head--compact .section-head__title { font-size: 1.35rem; font-weight: 600; }
+
+/* =====================================================================
+   NAVBAR
+   ===================================================================== */
+.navbar {
+  position: sticky; top: 0; z-index: 1000;
+  height: var(--nav-height);
+  background: var(--bg-nav);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  border-bottom: 1px solid var(--border-soft);
+  transition: background var(--t-base), box-shadow var(--t-base), border-color var(--t-base);
+}
+.navbar.is-scrolled { box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35); border-bottom-color: var(--border); }
+body[data-theme="light"] .navbar.is-scrolled { box-shadow: 0 10px 26px rgba(20, 60, 120, 0.12); }
+
+.navbar__inner {
+  height: 100%;
+  max-width: var(--page-max);
+  margin: 0 auto;
+  padding: 0 var(--page-gutter);
+  display: flex; align-items: center; justify-content: space-between; gap: 20px;
+}
+.nav-menu { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 36px); }
+.nav-right { display: flex; align-items: center; gap: 14px; }
+
+/* =====================================================================
+   HERO
+   ===================================================================== */
+.hero {
+  padding: 0;
+  min-height: 430px;
+  isolation: isolate;
+  container-type: inline-size;   /* lets hero text scale with the hero width (cqw units) */
+}
+.hero__text {
+  position: relative; z-index: 3;
+  width: 72%;
+  padding: 36px 0 30px 30px;
+  display: flex; flex-direction: column; align-items: flex-start;
+}
+/* Portrait area sits on the right half; text may slightly overlap the hex frame (as in design) */
+.hero__visual { position: absolute; z-index: 2; top: 0; right: 0; bottom: 0; width: 58%; }
+
+.hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
+.hero__socials { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+
+/* Animated hero backdrop layers (see animations.css) */
+.hero__bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; border-radius: inherit; }
+
+/* Stats column (right edge of hero) */
+.hero__stats {
+  position: absolute; z-index: 4;
+  top: 46px; right: 20px;
+  display: flex; flex-direction: column; gap: 10px;
+  width: 94px;
+}
+
+/* Portrait stack: hex frame + glow + cutout image */
+.portrait { position: absolute; left: 0; right: 7%; bottom: 0; top: 18px; z-index: 2; }
+.portrait__frame { position: absolute; left: 50%; top: 0; width: 88%; max-width: 330px; transform: translateX(-50%); z-index: 1; }
+.portrait__img {
+  position: absolute; left: 50%; bottom: 0; z-index: 2;
+  height: 100%; width: auto; max-width: none;
+  transform: translateX(-50%);
+  filter: var(--portrait-shadow);
+  object-fit: contain; object-position: bottom center;
+}
+
+/* Floating analytics card near bottom-right of the portrait */
+.hero__chart { position: absolute; z-index: 5; right: 70px; bottom: 26px; width: 150px; }
+
+/* =====================================================================
+   ABOUT  (no image – text + badges only)
+   ===================================================================== */
+.about { padding: 18px 26px 20px; }
+.about__head { display: flex; align-items: center; gap: 18px; margin-bottom: 4px; }
+.about__title { font-size: 1.75rem; font-weight: 700; }
+.about__text { font-size: 1.02rem; color: var(--text-primary); line-height: 1.55; max-width: 62ch; margin: 2px 0 16px 58px; }
+.about__badges { display: flex; flex-wrap: wrap; gap: 12px; margin-left: 58px; }
+
+/* =====================================================================
+   EDUCATION + EXPERIENCE (side by side row)
+   ===================================================================== */
+.split-row { display: grid; grid-template-columns: 1fr 1.02fr; gap: var(--gap); }
+.split-row > .panel { padding: 20px 22px; }
+
+/* =====================================================================
+   SKILLS
+   ===================================================================== */
+.skills-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 14px; }
+.skills-panels { position: relative; }
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
+  gap: 8px;
+}
+
+/* =====================================================================
+   PROJECTS & CERTIFICATIONS GRIDS (same card system, 3 columns)
+   ===================================================================== */
+.cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+
+/* =====================================================================
+   CONTACT
+   ===================================================================== */
+.contact-body { display: grid; grid-template-columns: minmax(0, 0.8fr) 1px minmax(0, 1.2fr); gap: 26px; align-items: stretch; }
+.contact-divider { background: linear-gradient(180deg, transparent, var(--border), transparent); }
+.contact-info { display: flex; flex-direction: column; gap: 14px; }
+.contact-socials { display: flex; gap: 12px; margin-top: auto; padding-top: 6px; }
+.contact-form { display: flex; flex-direction: column; gap: 12px; }
+.contact-form textarea.field { flex: 1; }
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+
+/* =====================================================================
+   FOOTER
+   ===================================================================== */
+.footer { margin-top: var(--gap); border-top: 1px solid var(--border-soft); background: var(--bg-nav); }
+.footer__inner {
+  max-width: var(--page-max); margin: 0 auto;
+  padding: 18px var(--page-gutter);
+  display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
+}
+.footer__center { text-align: center; font-size: 0.82rem; color: var(--text-primary); display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
+.footer__links { display: flex; gap: 14px; justify-content: flex-end; align-items: center; font-size: 0.82rem; }
+.footer__sep { color: var(--text-muted); }

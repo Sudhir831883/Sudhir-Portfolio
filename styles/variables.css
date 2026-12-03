@@ -1,0 +1,103 @@
+/* =====================================================================
+   VARIABLES.CSS  –  Design tokens (colors, fonts, spacing, shadows)
+   Theme switching: dark = default (:root), light = body[data-theme="light"]
+   ===================================================================== */
+
+:root {
+  /* ---------- Backgrounds ---------- */
+  --bg-main: #030b18;
+  --bg-secondary: #071426;
+  --bg-card: #0b1b30;
+  --bg-elevated: #10233d;
+  --bg-input: rgba(7, 20, 38, 0.85);
+  --bg-nav: rgba(3, 11, 24, 0.82);
+  --bg-panel: linear-gradient(180deg, rgba(11, 27, 48, 0.92) 0%, rgba(7, 20, 38, 0.92) 100%);
+  --bg-logo-tile: linear-gradient(180deg, #071426 0%, #0b1b30 100%);
+
+  /* ---------- Accent colors ---------- */
+  --accent: #00d9ff;
+  --accent-2: #168bff;
+  --accent-gradient: linear-gradient(90deg, #00d9ff 0%, #168bff 100%);
+  --accent-gradient-135: linear-gradient(135deg, #00d9ff 0%, #168bff 100%);
+  --accent-soft: rgba(0, 217, 255, 0.12);
+  --accent-glow: rgba(0, 217, 255, 0.35);
+  --gold: #f5b73b;
+
+  /* ---------- Text ---------- */
+  --text-primary: #f5f9ff;
+  --text-secondary: #a9b9ce;
+  --text-muted: #71839c;
+  --text-on-accent: #ffffff;
+
+  /* ---------- Borders & shadows ---------- */
+  --border: rgba(0, 217, 255, 0.35);
+  --border-soft: rgba(0, 217, 255, 0.18);
+  --border-neutral: rgba(169, 185, 206, 0.28);
+  --shadow-panel: 0 0 0 1px rgba(0, 217, 255, 0.05), 0 10px 40px rgba(0, 0, 0, 0.45);
+  --shadow-hover: 0 0 0 1px rgba(0, 217, 255, 0.55), 0 12px 34px rgba(0, 217, 255, 0.18);
+  --shadow-btn: 0 6px 22px rgba(0, 217, 255, 0.35);
+
+  /* ---------- Hero helpers ---------- */
+  --hero-glow-1: rgba(0, 120, 255, 0.55);
+  --hero-glow-2: rgba(0, 217, 255, 0.28);
+  --grid-line: rgba(0, 217, 255, 0.07);
+  --portrait-shadow: drop-shadow(0 0 18px rgba(0, 150, 255, 0.55)) drop-shadow(0 0 2px rgba(0, 217, 255, 0.7));
+
+  /* ---------- Typography ---------- */
+  --font-primary: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-heading: "Poppins", "Inter", "Segoe UI", system-ui, sans-serif;
+
+  /* ---------- Radius ---------- */
+  --radius-panel: 20px;
+  --radius-card: 14px;
+  --radius-sm: 10px;
+  --radius-pill: 999px;
+
+  /* ---------- Layout ---------- */
+  --nav-height: 72px;
+  --page-max: 1560px;
+  --page-gutter: clamp(14px, 2vw, 28px);
+  --gap: 20px;
+
+  /* ---------- Motion ---------- */
+  --ease: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --t-fast: 0.2s var(--ease);
+  --t-base: 0.35s var(--ease);
+}
+
+/* ---------------------------------------------------------------------
+   LIGHT THEME  (body[data-theme="light"])
+   --------------------------------------------------------------------- */
+body[data-theme="light"] {
+  --bg-main: #eef3fa;
+  --bg-secondary: #ffffff;
+  --bg-card: #ffffff;
+  --bg-elevated: #f3f7fd;
+  --bg-input: #f6f9fe;
+  --bg-nav: rgba(255, 255, 255, 0.85);
+  --bg-panel: linear-gradient(180deg, #ffffff 0%, #f8fbff 100%);
+  --bg-logo-tile: linear-gradient(180deg, #0b1b30 0%, #10233d 100%); /* logo tiles stay dark so brand logos stay visible */
+
+  --accent: #0a84ff;
+  --accent-2: #0a5fd6;
+  --accent-gradient: linear-gradient(90deg, #00b8e6 0%, #168bff 100%);
+  --accent-gradient-135: linear-gradient(135deg, #00b8e6 0%, #168bff 100%);
+  --accent-soft: rgba(10, 132, 255, 0.1);
+  --accent-glow: rgba(10, 132, 255, 0.25);
+
+  --text-primary: #0b1b30;
+  --text-secondary: #3d4f68;
+  --text-muted: #6a7c95;
+
+  --border: rgba(10, 132, 255, 0.35);
+  --border-soft: rgba(10, 132, 255, 0.18);
+  --border-neutral: rgba(11, 27, 48, 0.2);
+  --shadow-panel: 0 8px 30px rgba(20, 60, 120, 0.1);
+  --shadow-hover: 0 0 0 1px rgba(10, 132, 255, 0.6), 0 12px 30px rgba(10, 132, 255, 0.2);
+  --shadow-btn: 0 6px 18px rgba(10, 132, 255, 0.3);
+
+  --hero-glow-1: rgba(10, 132, 255, 0.28);
+  --hero-glow-2: rgba(0, 184, 230, 0.2);
+  --grid-line: rgba(10, 132, 255, 0.08);
+  --portrait-shadow: drop-shadow(0 0 16px rgba(10, 132, 255, 0.4)) drop-shadow(0 0 2px rgba(10, 132, 255, 0.6));
+}

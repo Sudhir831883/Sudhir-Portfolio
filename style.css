@@ -1,0 +1,10 @@
+/* =====================================================================
+   STYLE.CSS  –  Master stylesheet (imports all style modules in order)
+   Order matters: tokens → base → layout → components → animations → responsive
+   ===================================================================== */
+@import "./styles/variables.css";
+@import "./styles/global.css";
+@import "./styles/layout.css";
+@import "./styles/components.css";
+@import "./styles/animations.css";
+@import "./styles/responsive.css";

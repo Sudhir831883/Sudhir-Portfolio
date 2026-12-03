@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60">
+  <defs><pattern id="s" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="2.4" fill="#fff"/></pattern><mask id="m"><rect width="240" height="60" fill="url(#s)"/></mask></defs>
+  <g mask="url(#m)"><text x="120" y="48" text-anchor="middle" font-family="'Arial Black',Impact,Arial,sans-serif" font-weight="900" font-size="52" fill="#d6e4ff" letter-spacing="4">IBM</text></g>
+</svg>

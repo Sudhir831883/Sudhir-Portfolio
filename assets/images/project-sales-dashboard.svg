@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 494 200" preserveAspectRatio="xMidYMid slice">
+  <defs><linearGradient id="b" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#00d9ff"/><stop offset="1" stop-color="#168bff"/></linearGradient></defs>
+  <rect width="494" height="200" fill="#071a33"/>
+  <g fill="#0d2748" stroke="#1b4a7d" stroke-width="1"><rect x="14" y="14" width="228" height="82" rx="8"/><rect x="252" y="14" width="228" height="82" rx="8"/><rect x="14" y="106" width="228" height="82" rx="8"/><rect x="252" y="106" width="228" height="82" rx="8"/></g>
+  <g fill="#7fb4e6" font-family="Inter,Arial,sans-serif" font-size="8"><text x="24" y="28">Revenue Trend</text><text x="262" y="28">Sales by Month</text><text x="24" y="120">Customer Segments</text><text x="262" y="120">Top Categories</text></g>
+  <polyline points="26,84 56,70 86,76 116,52 146,58 176,40 206,46 232,32" fill="none" stroke="#00d9ff" stroke-width="3" stroke-linejoin="round"/>
+  <g fill="url(#b)"><rect x="268" y="74" width="14" height="14" rx="2"/><rect x="290" y="64" width="14" height="24" rx="2"/><rect x="312" y="56" width="14" height="32" rx="2"/><rect x="334" y="66" width="14" height="22" rx="2"/><rect x="356" y="46" width="14" height="42" rx="2"/><rect x="378" y="52" width="14" height="36" rx="2"/><rect x="400" y="38" width="14" height="50" rx="2"/><rect x="422" y="44" width="14" height="44" rx="2"/><rect x="444" y="34" width="14" height="54" rx="2"/></g>
+  <g fill="none" stroke-width="16"><circle cx="90" cy="150" r="24" stroke="#00d9ff" stroke-dasharray="70 151"/><circle cx="90" cy="150" r="24" stroke="#ff9f1c" stroke-dasharray="40 151" stroke-dashoffset="-72"/><circle cx="90" cy="150" r="24" stroke="#a78bfa" stroke-dasharray="30 151" stroke-dashoffset="-114"/></g>
+  <g font-family="Inter,Arial,sans-serif" font-size="8" fill="#a9b9ce"><rect x="140" y="132" width="8" height="8" fill="#00d9ff"/><text x="154" y="139">Premium</text><rect x="140" y="148" width="8" height="8" fill="#ff9f1c"/><text x="154" y="155">Regular</text><rect x="140" y="164" width="8" height="8" fill="#a78bfa"/><text x="154" y="171">New</text></g>
+  <g fill="#168bff"><rect x="268" y="132" width="150" height="7" rx="3.5"/><rect x="268" y="148" width="120" height="7" rx="3.5" fill="#00d9ff"/><rect x="268" y="164" width="90" height="7" rx="3.5" fill="#5ab0ff"/></g>
+</svg>
