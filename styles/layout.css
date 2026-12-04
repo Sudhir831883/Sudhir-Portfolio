@@ -1,64 +1,47 @@
 /* =====================================================================
-   LAYOUT.CSS  –  Page structure: navbar, 2-column grid, panels, hero,
-                  about, education/experience row, skills, contact, footer
+   LAYOUT.CSS  –  SINGLE-COLUMN page structure
+   Order on page: Navbar → Hero → About → Education + Experience →
+                  Skills → Projects → Certifications → Contact → Footer
    ===================================================================== */
 
-/* ---------- Page wrapper ---------- */
+/* ---------- Page wrapper: one centered column, sections stacked ---------- */
 .page {
   width: 100%;
   max-width: var(--page-max);
   margin: 0 auto;
-  padding: var(--gap) var(--page-gutter) 0;
-}
-
-/* ---------- Main 2-column grid (Left: hero/about/edu/exp/skills | Right: projects/certs/contact) ---------- */
-.main-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.05fr);
+  padding: 10px var(--page-gutter) 0;
+  display: flex;
+  flex-direction: column;
   gap: var(--gap);
-  align-items: stretch;   /* both columns end at the same height */
 }
-.col { display: flex; flex-direction: column; gap: var(--gap); min-width: 0; }
 
-/* Last left panel (Skills) grows so left & right columns finish aligned */
-.col--left > .panel, .col--left > .split-row { flex: 1 1 auto; }
-.col--left > #about, .col--left > #skills { display: flex; flex-direction: column; justify-content: center; }
-.col--right > #contact { flex: 1 1 auto; display: flex; flex-direction: column; }
-.col--right > #contact .contact-body { flex: 1; }
-
-/* Sections get an offset so sticky nav never covers headings */
+/* Sections get an offset so the sticky nav never covers headings */
 .section-anchor { scroll-margin-top: calc(var(--nav-height) + 14px); }
 
-/* ---------- Generic dashboard panel ---------- */
+/* ---------- Generic glass panel (neon border) ---------- */
 .panel {
   position: relative;
   background: var(--bg-panel);
   border: 1px solid var(--border);
   border-radius: var(--radius-panel);
-  box-shadow: var(--shadow-panel);
-  padding: 22px 24px;
+  box-shadow: var(--shadow-panel), 0 0 34px rgba(0, 140, 255, 0.08);
+  padding: 24px 28px;
   overflow: hidden;
   transition: background var(--t-base), border-color var(--t-base), box-shadow var(--t-base);
 }
-/* thin top-edge highlight for glass feel */
-.panel::before {
+.panel::before {                       /* thin top highlight line */
   content: "";
   position: absolute; inset: 0 0 auto 0; height: 1px;
   background: linear-gradient(90deg, transparent, var(--accent), transparent);
-  opacity: 0.55;
-  pointer-events: none;
+  opacity: 0.55; pointer-events: none;
 }
 
-/* ---------- Section header (icon + title + subtitle + optional button) ---------- */
-.section-head {
-  display: flex; align-items: center; justify-content: space-between;
-  gap: 14px; margin-bottom: 16px;
-}
-.section-head__left { display: flex; align-items: center; gap: 12px; min-width: 0; }
-.section-head__title { font-size: 1.7rem; font-weight: 700; letter-spacing: -0.01em; }
-.section-head__sub { font-size: 0.8rem; color: var(--text-secondary); margin-top: 2px; }
+/* ---------- Section header: icon + title + subtitle ---------- */
+.section-head { display: flex; align-items: center; gap: 16px; margin-bottom: 18px; }
+.section-head__title { font-size: 1.85rem; font-weight: 700; letter-spacing: -0.01em; line-height: 1.15; }
+.section-head__sub { font-size: 0.88rem; color: var(--text-secondary); margin-top: 3px; }
 .section-head--compact { margin-bottom: 14px; }
-.section-head--compact .section-head__title { font-size: 1.35rem; font-weight: 600; }
+.section-head--compact .section-head__title { font-size: 1.5rem; font-weight: 600; }
 
 /* =====================================================================
    NAVBAR
@@ -82,44 +65,36 @@ body[data-theme="light"] .navbar.is-scrolled { box-shadow: 0 10px 26px rgba(20, 
   padding: 0 var(--page-gutter);
   display: flex; align-items: center; justify-content: space-between; gap: 20px;
 }
-.nav-menu { display: flex; align-items: center; gap: clamp(18px, 2.4vw, 36px); }
+.nav-menu { display: flex; align-items: center; gap: clamp(18px, 2.6vw, 40px); }
 .nav-right { display: flex; align-items: center; gap: 14px; }
 
 /* =====================================================================
-   HERO
+   HERO  (open section – no box; glow + wave behind it)
+   Grid: [ text ] [ portrait ] [ stat cards ]
    ===================================================================== */
 .hero {
-  padding: 0;
-  min-height: 430px;
+  position: relative;
   isolation: isolate;
-  container-type: inline-size;   /* lets hero text scale with the hero width (cqw units) */
+  container-type: inline-size;          /* hero text scales with hero width (cqw) */
+  min-height: 410px;
+  display: grid;
+  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.82fr) 190px;
+  column-gap: 24px;
+  align-items: stretch;
+  padding: 6px 0 0;
 }
 .hero__text {
   position: relative; z-index: 3;
-  width: 72%;
-  padding: 36px 0 30px 30px;
-  display: flex; flex-direction: column; align-items: flex-start;
+  padding: 26px 0 40px;
+  display: flex; flex-direction: column; align-items: flex-start; justify-content: center;
 }
-/* Portrait area sits on the right half; text may slightly overlap the hex frame (as in design) */
-.hero__visual { position: absolute; z-index: 2; top: 0; right: 0; bottom: 0; width: 58%; }
-
 .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
-.hero__socials { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 22px; }
+.hero__socials { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
 
-/* Animated hero backdrop layers (see animations.css) */
-.hero__bg { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; border-radius: inherit; }
-
-/* Stats column (right edge of hero) */
-.hero__stats {
-  position: absolute; z-index: 4;
-  top: 46px; right: 20px;
-  display: flex; flex-direction: column; gap: 10px;
-  width: 94px;
-}
-
-/* Portrait stack: hex frame + glow + cutout image */
-.portrait { position: absolute; left: 0; right: 7%; bottom: 0; top: 18px; z-index: 2; }
-.portrait__frame { position: absolute; left: 50%; top: 0; width: 88%; max-width: 330px; transform: translateX(-50%); z-index: 1; }
+/* Portrait column */
+.hero__visual { position: relative; z-index: 2; min-height: 380px; }
+.portrait { position: absolute; inset: 14px 0 0 0; z-index: 2; }
+.portrait__frame { position: absolute; left: 50%; top: 0; width: min(74%, 300px); transform: translateX(-50%); z-index: 1; }
 .portrait__img {
   position: absolute; left: 50%; bottom: 0; z-index: 2;
   height: 100%; width: auto; max-width: none;
@@ -127,48 +102,65 @@ body[data-theme="light"] .navbar.is-scrolled { box-shadow: 0 10px 26px rgba(20, 
   filter: var(--portrait-shadow);
   object-fit: contain; object-position: bottom center;
 }
+.hero__chart { position: absolute; z-index: 5; right: 2%; bottom: 34px; width: 160px; }
 
-/* Floating analytics card near bottom-right of the portrait */
-.hero__chart { position: absolute; z-index: 5; right: 70px; bottom: 26px; width: 150px; }
+/* Stat cards column */
+.hero__stats {
+  position: relative; z-index: 4;
+  display: flex; flex-direction: column; justify-content: center; gap: 14px;
+  padding: 18px 0 40px;
+}
+
+/* Animated backdrop – full browser width (see animations.css) */
+.hero__bg {
+  position: absolute; z-index: -1; pointer-events: none;
+  left: 50%; width: 100vw; transform: translateX(-50%);
+  top: -10px; bottom: -46px;
+  overflow: hidden;
+  /* soft fade so the glow has no hard edges */
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 66%, transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 66%, transparent 100%);
+}
+.hero__wave { position: absolute; left: -3%; bottom: 0; width: 106%; height: 62%; }
 
 /* =====================================================================
-   ABOUT  (no image – text + badges only)
+   ABOUT  (full-width horizontal card – text left, highlight badges right)
    ===================================================================== */
-.about { padding: 18px 26px 20px; }
-.about__head { display: flex; align-items: center; gap: 18px; margin-bottom: 4px; }
-.about__title { font-size: 1.75rem; font-weight: 700; }
-.about__text { font-size: 1.02rem; color: var(--text-primary); line-height: 1.55; max-width: 62ch; margin: 2px 0 16px 58px; }
-.about__badges { display: flex; flex-wrap: wrap; gap: 12px; margin-left: 58px; }
+.about { padding: 22px 28px; }
+.about__inner { display: grid; grid-template-columns: minmax(0, 1.2fr) 1px minmax(0, 1fr); gap: 26px; align-items: center; }
+.about__main { display: grid; grid-template-columns: auto 1fr; column-gap: 20px; align-items: start; }
+.about__main .icon-circle { grid-row: 1 / span 2; }
+.about__title { font-size: 1.9rem; font-weight: 700; line-height: 1.1; align-self: center; }
+.about__text { grid-column: 2; font-size: 1.02rem; line-height: 1.6; margin-top: 6px; max-width: 62ch; }
+.about__divider { align-self: stretch; background: linear-gradient(180deg, transparent, var(--border), transparent); }
+.about__badges { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; }
 
 /* =====================================================================
-   EDUCATION + EXPERIENCE (side by side row)
+   EDUCATION + EXPERIENCE (two equal panels side by side)
    ===================================================================== */
-.split-row { display: grid; grid-template-columns: 1fr 1.02fr; gap: var(--gap); }
-.split-row > .panel { padding: 20px 22px; }
+.split-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--gap); }
+.split-row > .panel { padding: 22px 28px; }
 
 /* =====================================================================
    SKILLS
    ===================================================================== */
-.skills-tabs { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-bottom: 14px; }
-.skills-panels { position: relative; }
-.skills-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(64px, 1fr));
-  gap: 8px;
-}
+.skills-tabs { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 14px; margin: 4px 0 20px; }
+.skills-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
 
 /* =====================================================================
-   PROJECTS & CERTIFICATIONS GRIDS (same card system, 3 columns)
+   PROJECTS / CERTIFICATIONS  (shared card grids)
    ===================================================================== */
-.cards-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; align-items: stretch; }
+.cards-grid { display: grid; gap: 18px; align-items: stretch; }
+.cards-grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.cards-grid--4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
 
 /* =====================================================================
    CONTACT
    ===================================================================== */
-.contact-body { display: grid; grid-template-columns: minmax(0, 0.8fr) 1px minmax(0, 1.2fr); gap: 26px; align-items: stretch; }
+.contact-body { display: grid; grid-template-columns: minmax(0, 0.8fr) 1px minmax(0, 1.2fr); gap: 32px; align-items: stretch; }
 .contact-divider { background: linear-gradient(180deg, transparent, var(--border), transparent); }
-.contact-info { display: flex; flex-direction: column; gap: 14px; }
-.contact-socials { display: flex; gap: 12px; margin-top: auto; padding-top: 6px; }
+.contact-info { display: flex; flex-direction: column; gap: 16px; }
+.contact-socials { display: flex; flex-wrap: wrap; gap: 14px; margin-top: auto; padding-top: 8px; }
 .contact-form { display: flex; flex-direction: column; gap: 12px; }
 .contact-form textarea.field { flex: 1; }
 .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }

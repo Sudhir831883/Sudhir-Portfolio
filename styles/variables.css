@@ -55,9 +55,9 @@
 
   /* ---------- Layout ---------- */
   --nav-height: 72px;
-  --page-max: 1560px;
+  --page-max: 1280px;
   --page-gutter: clamp(14px, 2vw, 28px);
-  --gap: 20px;
+  --gap: 22px;
 
   /* ---------- Motion ---------- */
   --ease: cubic-bezier(0.22, 0.61, 0.36, 1);

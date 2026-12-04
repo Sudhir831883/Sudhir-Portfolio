@@ -155,13 +155,15 @@ document.addEventListener("DOMContentLoaded", () => {
 
   /* ---------- 9. SKILL ICON FALLBACK ---------- */
   // If a CDN icon fails (offline etc.), show a neat code icon instead of a broken image.
+  const iconFallback = (img) => {
+    const i = document.createElement("i");
+    i.className = "fas fa-code";
+    i.style.cssText = "font-size:30px;color:var(--accent)";
+    img.replaceWith(i);
+  };
   document.querySelectorAll(".skill-card img").forEach((img) => {
-    img.addEventListener("error", () => {
-      const i = document.createElement("i");
-      i.className = "fas fa-code";
-      i.style.cssText = "font-size:22px;color:var(--accent)";
-      img.replaceWith(i);
-    }, { once: true });
+    if (img.complete && img.naturalWidth === 0) return iconFallback(img);   // already failed
+    img.addEventListener("error", () => iconFallback(img), { once: true });
   });
 
   /* ---------- 10. CONTACT FORM (Web3Forms) ---------- */

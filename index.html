@@ -3,9 +3,11 @@
 
 <!-- =====================================================================
      SUDHIR KUMAR – PORTFOLIO  (Premium Dark Dashboard · Neon Blue · Glass)
+     LAYOUT: single column  →  Hero · About · Education/Experience ·
+                               Skills · Projects · Certifications · Contact
      ---------------------------------------------------------------------
      HOW TO UPDATE LATER (only HTML needed – no CSS / JS changes):
-       • New skill         → copy a  <li class="skill-card"> block inside the right tab
+       • New skill         → copy a  <li class="skill-card"> line inside the right tab
        • New project       → copy the "PROJECT CARD TEMPLATE" block
        • New certification → copy the "CERTIFICATE CARD TEMPLATE" block
        • New education     → copy a  <li class="timeline__item"> block
@@ -45,6 +47,7 @@
         <ul class="nav-menu" id="navMenu">
           <li><a href="#home" class="nav-link active">Home</a></li>
           <li><a href="#about" class="nav-link">About</a></li>
+          <li><a href="#education" class="nav-link">Education</a></li>
           <li><a href="#skills" class="nav-link">Skills</a></li>
           <li><a href="#projects" class="nav-link">Projects</a></li>
           <li><a href="#certifications" class="nav-link">Certifications</a></li>
@@ -53,7 +56,7 @@
       </nav>
 
       <div class="nav-right">
-        <!-- Light / Dark theme toggle (state is saved in localStorage "theme") -->
+        <!-- Light / Dark theme toggle (saved in localStorage "theme") -->
         <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle light / dark theme">
           <span class="theme-toggle__opt theme-toggle__opt--sun"><i class="fas fa-sun"></i></span>
           <span class="theme-toggle__opt theme-toggle__opt--moon"><i class="fas fa-moon"></i></span>
@@ -66,219 +69,239 @@
   </header>
 
   <main class="page">
-    <div class="main-grid">
 
-      <!-- ###################################################################
-           LEFT COLUMN : Hero · About · Education · Experience · Skills
-           ################################################################### -->
-      <div class="col col--left">
+    <!-- =================================================================
+         2. HERO   [ text | portrait | stat cards ]
+         ================================================================= -->
+    <section class="hero section-anchor" id="home">
 
-        <!-- =================================================================
-             2. HERO
-             ================================================================= -->
-        <section class="panel hero section-anchor" id="home">
-          <!-- animated glow + grid background -->
-          <div class="hero__bg" aria-hidden="true"></div>
+      <!-- Animated glow + flowing neon waves (full browser width) -->
+      <div class="hero__bg" aria-hidden="true">
+        <svg class="hero__wave" viewBox="0 0 1440 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#168bff" stop-opacity="0" />
+              <stop offset="0.35" stop-color="#00d9ff" stop-opacity="0.95" />
+              <stop offset="0.7" stop-color="#168bff" stop-opacity="0.9" />
+              <stop offset="1" stop-color="#00d9ff" stop-opacity="0" />
+            </linearGradient>
+            <linearGradient id="waveFill" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#0a7cff" stop-opacity="0.28" />
+              <stop offset="1" stop-color="#0a7cff" stop-opacity="0" />
+            </linearGradient>
+          </defs>
+          <path class="wave-fill" d="M0,120 C240,40 480,190 720,115 C960,40 1200,170 1440,85 L1440,220 L0,220 Z" />
+          <path d="M0,120 C240,40 480,190 720,115 C960,40 1200,170 1440,85" />
+          <path d="M0,140 C260,70 500,200 740,135 C980,70 1210,185 1440,110" />
+          <path d="M0,158 C280,100 520,210 760,155 C1000,100 1220,195 1440,130" />
+          <path d="M0,175 C300,130 540,215 780,172 C1020,130 1230,205 1440,150" />
+        </svg>
+      </div>
 
-          <!-- Hero text -->
-          <div class="hero__text">
-            <span class="hello-badge"><span class="wave">👋</span> Hello, I'm</span>
-            <h1 class="hero__name">Sudhir <span class="glow-text">Kumar</span></h1>
-            <p class="hero__role">
-              Data Analyst <span class="sep">|</span> Data Scientist <span class="sep">|</span>
-              <span class="text-accent">MCA (Data Science)</span>
-            </p>
-            <p class="hero__intro">
-              I turn data into actionable insights, build data-driven solutions, and create impactful web &amp; AI applications that solve real-world problems.
-            </p>
+      <!-- Hero text -->
+      <div class="hero__text">
+        <span class="hello-badge"><span class="wave">👋</span> Hello, I'm</span>
+        <h1 class="hero__name">Sudhir <span class="glow-text">Kumar</span></h1>
+        <p class="hero__role">
+          Data Analyst <span class="sep">|</span> Data Scientist <span class="sep">|</span>
+          <span class="text-accent">MCA (Data Science)</span>
+        </p>
+        <p class="hero__intro">
+          I turn data into actionable insights, build data-driven solutions, and create impactful web &amp; AI applications that solve real-world problems.
+        </p>
 
-            <div class="hero__actions">
-              <!-- CV file lives in /public  (path unchanged: "Resume sudhir.pdf") -->
-              <a href="/public/Resume sudhir.pdf" download="Sudhir Kumar - Resume.pdf" class="btn btn--primary">
-                Download CV <i class="fas fa-download"></i>
-              </a>
-              <a href="#contact" class="btn btn--outline">
-                Contact Me <i class="far fa-envelope"></i>
-              </a>
-            </div>
+        <div class="hero__actions">
+          <!-- CV file lives in /public  (path unchanged: "Resume sudhir.pdf") -->
+          <a href="/Resume%20sudhir.pdf" download="Sudhir Kumar - Resume.pdf" class="btn btn--primary">
+            Download CV <i class="fas fa-download"></i>
+          </a>
+          <a href="#contact" class="btn btn--outline">
+            Contact Me <i class="far fa-envelope"></i>
+          </a>
+        </div>
 
-            <!-- Social icons (your existing links preserved) -->
-            <div class="hero__socials">
-              <a href="https://www.linkedin.com/in/sudhir-kumar-287b902b2/" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-              <a href="https://github.com/Sudhir831883" target="_blank" rel="noopener" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
-              <a href="https://x.com/Sudhir0739?t=413csUBOD17fW9-r5KgO_g&s=09" target="_blank" rel="noopener" class="social-btn" aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
-              <!-- TODO: put your YouTube channel link below (or delete this line) -->
-              <!-- <a href="https://youtube.com" target="_blank" rel="noopener" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a> -->
+        <!-- Social icons (your existing links preserved) -->
+        <div class="hero__socials">
+          <a href="https://www.linkedin.com/in/sudhir-kumar-287b902b2/" target="_blank" rel="noopener" class="social-btn" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+          <a href="https://github.com/Sudhir831883" target="_blank" rel="noopener" class="social-btn" aria-label="GitHub"><i class="fab fa-github"></i></a>
+          <a href="https://x.com/Sudhir0739?t=413csUBOD17fW9-r5KgO_g&s=09" target="_blank" rel="noopener" class="social-btn" aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+          <!-- TODO: put your YouTube channel link below (or delete this line) -->
+          <a href="https://youtube.com" target="_blank" rel="noopener" class="social-btn" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+          <a href="mailto:kumarsudhir831883@gmail.com" class="social-btn" aria-label="Email"><i class="far fa-envelope"></i></a>
+        </div>
+      </div>
 
-              <a href="mailto:kumarsudhir831883@gmail.com" class="social-btn" aria-label="Email"><i class="far fa-envelope"></i></a>
-            </div>
+      <!-- Hero visual: neon hex frame + transparent cutout portrait + floating chart -->
+      <div class="hero__visual">
+        <div class="portrait">
+          <div class="portrait__frame" aria-hidden="true">
+            <svg class="hex-frame" viewBox="0 0 300 340" xmlns="http://www.w3.org/2000/svg">
+              <polygon class="hex-outer" points="150,6 288,86 288,254 150,334 12,254 12,86" />
+              <polygon class="hex-inner" points="150,26 270,96 270,244 150,314 30,244 30,96" />
+              <circle class="hex-dot" cx="150" cy="6" r="4" />
+              <circle class="hex-dot" cx="288" cy="86" r="3" />
+              <circle class="hex-dot" cx="12" cy="254" r="3" />
+            </svg>
           </div>
+          <!-- Your real photo (background removed) – file: assets/images/profile-cutout.png -->
+          <img class="portrait__img" src="./assets/images/profile-cutout.png" alt="Sudhir Kumar – Data Analyst" width="648" height="816" />
+        </div>
 
-          <!-- Hero visual: neon hex frame + transparent cutout portrait + floating chart -->
-          <div class="hero__visual">
-            <div class="portrait">
-              <!-- Futuristic geometric neon frame -->
-              <div class="portrait__frame" aria-hidden="true">
-                <svg class="hex-frame" viewBox="0 0 300 340" xmlns="http://www.w3.org/2000/svg">
-                  <polygon class="hex-outer" points="150,6 288,86 288,254 150,334 12,254 12,86" />
-                  <polygon class="hex-inner" points="150,26 270,96 270,244 150,314 30,244 30,96" />
-                  <circle class="hex-dot" cx="150" cy="6" r="4" />
-                  <circle class="hex-dot" cx="288" cy="86" r="3" />
-                  <circle class="hex-dot" cx="12" cy="254" r="3" />
-                </svg>
-              </div>
-              <!-- Your real photo (background removed) – file: src/assets/images/profile-cutout.png -->
-              <img class="portrait__img" src="./assets/images/profile-cutout.png" alt="Sudhir Kumar – Data Analyst" width="648" height="816" />
-            </div>
-
-            <!-- Floating analytics card -->
-            <div class="hero__chart chart-card" aria-hidden="true">
-              <div class="chart-card__bars">
-                <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-              </div>
-              <svg class="chart-card__line" viewBox="0 0 100 14" preserveAspectRatio="none">
-                <polyline points="0,12 12,9 24,10 36,6 48,7 60,4 72,5 84,2 100,1" fill="none" stroke="#7fe9ff" stroke-width="1.4" />
-              </svg>
-            </div>
+        <!-- Floating analytics card -->
+        <div class="hero__chart chart-card" aria-hidden="true">
+          <div class="chart-card__bars">
+            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
           </div>
+          <svg class="chart-card__line" viewBox="0 0 100 14" preserveAspectRatio="none">
+            <polyline points="0,12 12,9 24,10 36,6 48,7 60,4 72,5 84,2 100,1" fill="none" stroke="#7fe9ff" stroke-width="1.4" />
+          </svg>
+        </div>
+      </div>
 
-          <!-- Professional statistics cards (edit numbers freely) -->
-          <div class="hero__stats">
-            <div class="stat-card"><span class="stat-card__num">15+</span><span class="stat-card__label">Projects</span></div>
-            <div class="stat-card"><span class="stat-card__num">1</span><span class="stat-card__label">Internship</span></div>
-            <div class="stat-card"><span class="stat-card__num">7+</span><span class="stat-card__label">Certifications</span></div>
-          </div>
-        </section>
+      <!-- Professional statistics cards (edit numbers freely) -->
+      <div class="hero__stats">
+        <div class="stat-card"><span class="stat-card__num">3+</span><span class="stat-card__label">Projects</span></div>
+        <div class="stat-card"><span class="stat-card__num">1</span><span class="stat-card__label">Internship</span></div>
+        <div class="stat-card"><span class="stat-card__num">4+</span><span class="stat-card__label">Certifications</span></div>
+      </div>
+    </section>
 
-        <!-- =================================================================
-             3. ABOUT ME  (text only – no profile image)
-             ================================================================= -->
-        <section class="panel about section-anchor reveal" id="about">
-          <div class="about__head">
-            <span class="icon-circle icon-circle--solid"><i class="fas fa-user"></i></span>
-            <h2 class="about__title">About Me</h2>
-          </div>
+    <!-- =================================================================
+         3. ABOUT ME  (full-width horizontal card – text left, badges right)
+         ================================================================= -->
+    <section class="panel about section-anchor reveal" id="about">
+      <div class="about__inner">
+
+        <div class="about__main">
+          <span class="icon-circle icon-circle--solid"><i class="fas fa-user"></i></span>
+          <h2 class="about__title">About Me</h2>
           <p class="about__text">
             I'm a Data and Business Analyst with a passion for solving real-world problems using data, analytics and technology. Currently pursuing MCA in Data Science at Lovely Professional University (LPU).
           </p>
-          <div class="about__badges">
-            <span class="pill-badge"><i class="fas fa-magnifying-glass-chart"></i> Data Analysis</span>
-            <span class="pill-badge"><i class="fas fa-chart-column"></i> Machine Learning</span>
-            <span class="pill-badge"><i class="fas fa-layer-group"></i> Business Intelligence</span>
-          </div>
-        </section>
-
-        <!-- =================================================================
-             4 + 5. EDUCATION  &  EXPERIENCE  (side-by-side row)
-             ================================================================= -->
-        <div class="split-row">
-
-          <!-- ---------- EDUCATION (vertical timeline) ---------- -->
-          <section class="panel reveal" id="education">
-            <div class="section-head section-head--compact">
-              <div class="section-head__left">
-                <i class="fas fa-graduation-cap head-icon head-icon--sm"></i>
-                <h2 class="section-head__title">Education</h2>
-              </div>
-            </div>
-            <ul class="timeline">
-              <li class="timeline__item">
-                <h3 class="timeline__title">MCA – Data Science (CGPA: 7.2)</h3>
-                <p class="timeline__meta">Lovely Professional University (LPU)<br />2025 – 2027 (Pursuing)</p>
-              </li>
-              <li class="timeline__item">
-                <h3 class="timeline__title">BCA (CGPA: 6.33)</h3>
-                <p class="timeline__meta">United Group of Institutions, Prayagraj<br />2022 – 2025</p>
-              </li>
-              <li class="timeline__item">
-                <h3 class="timeline__title">12th (Science)</h3>
-                <p class="timeline__meta">Ram Lakhan Singh Yadav College, Koderma<br />2022</p>
-              </li>
-              <li class="timeline__item">
-                <h3 class="timeline__title">10th</h3>
-                <p class="timeline__meta">Govt. CH +2 High School, Koderma</p>
-              </li>
-              <!-- NEW EDUCATION: copy one <li class="timeline__item"> block above and paste here -->
-            </ul>
-          </section>
-
-          <!-- ---------- EXPERIENCE ---------- -->
-          <section class="panel reveal" id="experience">
-            <div class="section-head section-head--compact">
-              <div class="section-head__left">
-                <i class="fas fa-briefcase head-icon head-icon--sm"></i>
-                <h2 class="section-head__title">Experience</h2>
-              </div>
-            </div>
-
-            <div class="exp-head">
-              <span class="exp-head__icon"><i class="fas fa-user-graduate"></i></span>
-              <div>
-                <h3 class="exp-head__title">Data Analytics Intern</h3>
-                <p class="exp-head__meta">Internshala &nbsp;|&nbsp; Aug 2025 – Nov 2025</p>
-              </div>
-            </div>
-            <ul class="dot-list dot-list--lg">
-              <li>Performed data cleaning &amp; analysis using Excel, Python and SQL.</li>
-              <li>Built interactive dashboards in Power BI.</li>
-              <li>Derived insights to support business decisions.</li>
-              <!-- NEW RESPONSIBILITY: copy one <li> and paste here -->
-            </ul>
-          </section>
         </div>
 
-        <!-- =================================================================
-             6. TECHNICAL SKILLS  (category tabs + icon cards, no % bars)
-             data-tab="xxx" on the button must match  data-panel="xxx"  on the panel
-             ================================================================= -->
-        <section class="panel section-anchor reveal" id="skills">
-          <div class="section-head section-head--compact">
-            <div class="section-head__left">
-              <i class="fas fa-code head-icon head-icon--sm"></i>
-              <h2 class="section-head__title">Technical Skills</h2>
-            </div>
+        <div class="about__divider" aria-hidden="true"></div>
+
+        <!-- 3 professional highlight badges -->
+        <div class="about__badges">
+          <div class="pill-badge"><i class="fas fa-magnifying-glass-chart"></i><span>Data<br />Analysis</span></div>
+          <div class="pill-badge"><i class="fas fa-brain"></i><span>Machine<br />Learning</span></div>
+          <div class="pill-badge"><i class="fas fa-layer-group"></i><span>Business<br />Intelligence</span></div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- =================================================================
+         4 + 5. EDUCATION  &  EXPERIENCE  (two panels side by side)
+         ================================================================= -->
+    <div class="split-row">
+
+      <!-- ---------- EDUCATION (vertical timeline) ---------- -->
+      <section class="panel section-anchor reveal" id="education">
+        <div class="section-head section-head--compact">
+          <i class="fas fa-graduation-cap head-icon head-icon--sm"></i>
+          <h2 class="section-head__title">Education</h2>
+        </div>
+        <ul class="timeline">
+          <li class="timeline__item">
+            <h3 class="timeline__title">MCA – Data Science</h3>
+            <p class="timeline__meta">Lovely Professional University (LPU)<br />2025 – 2027 (Pursuing)</p>
+          </li>
+          <li class="timeline__item">
+            <h3 class="timeline__title">BCA (CGPA: 6.33)</h3>
+            <p class="timeline__meta">United Group of Institutions, Prayagraj<br />2022 – 2025</p>
+          </li>
+          <li class="timeline__item">
+            <h3 class="timeline__title">12th (Science)</h3>
+            <p class="timeline__meta">Ram Lakhan Singh Yadav College, Koderma<br />2022</p>
+          </li>
+          <li class="timeline__item">
+            <h3 class="timeline__title">10th</h3>
+            <p class="timeline__meta">Govt. CH +2 High School, Koderma</p>
+          </li>
+          <!-- NEW EDUCATION: copy one <li class="timeline__item"> block above and paste here -->
+        </ul>
+      </section>
+
+      <!-- ---------- EXPERIENCE ---------- -->
+      <section class="panel reveal" id="experience">
+        <div class="section-head section-head--compact">
+          <i class="fas fa-briefcase head-icon head-icon--sm"></i>
+          <h2 class="section-head__title">Experience</h2>
+        </div>
+
+        <div class="exp-head">
+          <span class="exp-head__icon"><i class="fas fa-user-graduate"></i></span>
+          <div>
+            <h3 class="exp-head__title">Data Analytics Intern</h3>
+            <p class="exp-head__meta">Internshala &nbsp;|&nbsp; Aug 2025 – Nov 2025</p>
           </div>
+        </div>
+        <ul class="dot-list dot-list--lg">
+          <li>Performed data cleaning &amp; analysis using Excel, Python and SQL.</li>
+          <li>Built interactive dashboards in Power BI.</li>
+          <li>Derived insights to support business decisions.</li>
+          <!-- NEW RESPONSIBILITY: copy one <li> and paste here -->
+        </ul>
+      </section>
+    </div>
 
-          <!-- Tabs -->
-          <div class="skills-tabs" role="tablist" aria-label="Skill categories">
-            <button class="skill-tab active" type="button" role="tab" data-tab="languages">Languages</button>
-            <button class="skill-tab" type="button" role="tab" data-tab="data">Data &amp; Analytics</button>
-            <button class="skill-tab" type="button" role="tab" data-tab="ml">ML / AI</button>
-            <button class="skill-tab" type="button" role="tab" data-tab="web">Web Development</button>
-            <button class="skill-tab" type="button" role="tab" data-tab="tools">Tools &amp; Others</button>
-          </div>
+    <!-- =================================================================
+         6. TECHNICAL SKILLS  (category tabs + icon cards, no % bars)
+         Tab button  data-tab="xxx"  must match panel  data-panel="xxx"
+         ================================================================= -->
+    <section class="panel section-anchor reveal" id="skills">
+      <div class="section-head section-head--compact">
+        <i class="fas fa-code head-icon"></i>
+        <div>
+          <h2 class="section-head__title">Technical Skills</h2>
+          <p class="section-head__sub">Tools and technologies I use to build, analyze and solve real-world problems.</p>
+        </div>
+      </div>
 
-          <div class="skills-panels">
+      <!-- Tabs -->
+      <div class="skills-tabs" role="tablist" aria-label="Skill categories">
+        <button class="skill-tab active" type="button" role="tab" data-tab="languages"><i class="fas fa-code"></i> Languages</button>
+        <button class="skill-tab" type="button" role="tab" data-tab="data"><i class="fas fa-chart-column"></i> Data &amp; Analytics</button>
+        <button class="skill-tab" type="button" role="tab" data-tab="ml"><i class="fas fa-brain"></i> ML / AI</button>
+        <button class="skill-tab" type="button" role="tab" data-tab="web"><i class="fas fa-layer-group"></i> Web Development</button>
+        <button class="skill-tab" type="button" role="tab" data-tab="tools"><i class="fas fa-screwdriver-wrench"></i> Tools &amp; Others</button>
+      </div>
 
-            <!-- ---------- TAB 1 : Languages ---------- -->
+      <div class="skills-panels">
+
+        <!-- TAB 1 : Languages -->
             <div class="skill-panel active" data-panel="languages" role="tabpanel">
               <ul class="skills-grid">
                 <li class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/python/python-original.svg" alt="" loading="lazy" /><span>Python</span></li>
+                <li class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/java/java-original.svg" alt="" loading="lazy" /><span>Java</span></li>
                 <li class="skill-card"><img src="./assets/icons/sql.svg" alt="" loading="lazy" /><span>SQL</span></li>
-                <li class="skill-card"><img src="./assets/icons/excel.svg" alt="" loading="lazy" /><span>Excel</span></li>
-                <li class="skill-card"><img src="./assets/icons/powerbi.svg" alt="" loading="lazy" /><span>Power BI</span></li>
-                <li class="skill-card"><img src="./assets/icons/tableau.svg" alt="" loading="lazy" /><span>Tableau</span></li>
-                <li class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pandas/pandas-original.svg" alt="" loading="lazy" /><span>Pandas</span></li>
-                <li class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/numpy/numpy-original.svg" alt="" loading="lazy" /><span>NumPy</span></li>
-                <li class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/scikitlearn/scikitlearn-original.svg" alt="" loading="lazy" /><span>scikit-learn</span></li>
+                <li class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/c/c-original.svg" alt="" loading="lazy" /><span>C</span></li>
+                <li class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/cplusplus/cplusplus-original.svg" alt="" loading="lazy" /><span>C++</span></li>
+                <li class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/javascript/javascript-original.svg" alt="" loading="lazy" /><span>JavaScript</span></li>
+                <li class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" loading="lazy" /><span>HTML</span></li>
+                <li class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/css3/css3-original.svg" alt="" loading="lazy" /><span>CSS</span></li>
+                <li class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/php/php-original.svg" alt="" loading="lazy" /><span>PHP</span></li>
                 <!-- NEW SKILL: copy one <li class="skill-card"> line above and paste here -->
               </ul>
             </div>
 
-            <!-- ---------- TAB 2 : Data & Analytics ---------- -->
+            <!-- TAB 2 : Data & Analytics -->
             <div class="skill-panel" data-panel="data" role="tabpanel">
               <ul class="skills-grid">
                 <li class="skill-card"><img src="./assets/icons/excel.svg" alt="" loading="lazy" /><span>Excel</span></li>
                 <li class="skill-card"><img src="./assets/icons/powerbi.svg" alt="" loading="lazy" /><span>Power BI</span></li>
                 <li class="skill-card"><img src="./assets/icons/tableau.svg" alt="" loading="lazy" /><span>Tableau</span></li>
                 <li class="skill-card"><img src="./assets/icons/sql.svg" alt="" loading="lazy" /><span>SQL</span></li>
-                <li class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/matplotlib/matplotlib-original.svg" alt="" loading="lazy" /><span>Matplotlib</span></li>
                 <li class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pandas/pandas-original.svg" alt="" loading="lazy" /><span>Pandas</span></li>
-                <!-- NEW SKILL: paste here -->
+                <li class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/numpy/numpy-original.svg" alt="" loading="lazy" /><span>NumPy</span></li>
+                <li class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/matplotlib/matplotlib-original.svg" alt="" loading="lazy" /><span>Matplotlib</span></li>
+                <!-- NEW SKILL: copy one <li class="skill-card"> line above and paste here -->
               </ul>
             </div>
 
-            <!-- ---------- TAB 3 : ML / AI ---------- -->
+            <!-- TAB 3 : ML / AI -->
             <div class="skill-panel" data-panel="ml" role="tabpanel">
               <ul class="skills-grid">
                 <li class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/scikitlearn/scikitlearn-original.svg" alt="" loading="lazy" /><span>scikit-learn</span></li>
@@ -286,11 +309,11 @@
                 <li class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/numpy/numpy-original.svg" alt="" loading="lazy" /><span>NumPy</span></li>
                 <li class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/pandas/pandas-original.svg" alt="" loading="lazy" /><span>Pandas</span></li>
                 <li class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/jupyter/jupyter-original.svg" alt="" loading="lazy" /><span>Jupyter</span></li>
-                <!-- NEW SKILL: paste here -->
+                <!-- NEW SKILL: copy one <li class="skill-card"> line above and paste here -->
               </ul>
             </div>
 
-            <!-- ---------- TAB 4 : Web Development ---------- -->
+            <!-- TAB 4 : Web Development -->
             <div class="skill-panel" data-panel="web" role="tabpanel">
               <ul class="skills-grid">
                 <li class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/html5/html5-original.svg" alt="" loading="lazy" /><span>HTML5</span></li>
@@ -301,11 +324,11 @@
                 <li class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/mysql/mysql-original.svg" alt="" loading="lazy" /><span>MySQL</span></li>
                 <li class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postgresql/postgresql-original.svg" alt="" loading="lazy" /><span>PostgreSQL</span></li>
                 <li class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vitejs/vitejs-original.svg" alt="" loading="lazy" /><span>Vite</span></li>
-                <!-- NEW SKILL: paste here -->
+                <!-- NEW SKILL: copy one <li class="skill-card"> line above and paste here -->
               </ul>
             </div>
 
-            <!-- ---------- TAB 5 : Tools & Others ---------- -->
+            <!-- TAB 5 : Tools & Others -->
             <div class="skill-panel" data-panel="tools" role="tabpanel">
               <ul class="skills-grid">
                 <li class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/git/git-original.svg" alt="" loading="lazy" /><span>Git</span></li>
@@ -313,351 +336,343 @@
                 <li class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/vscode/vscode-original.svg" alt="" loading="lazy" /><span>VS Code</span></li>
                 <li class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/jupyter/jupyter-original.svg" alt="" loading="lazy" /><span>Jupyter</span></li>
                 <li class="skill-card"><img src="https://cdn.jsdelivr.net/gh/devicons/devicon@v2.16.0/icons/postman/postman-original.svg" alt="" loading="lazy" /><span>Postman</span></li>
-                <!-- NEW SKILL: paste here -->
+                <!-- NEW SKILL: copy one <li class="skill-card"> line above and paste here -->
               </ul>
             </div>
 
-            <!-- NEW CATEGORY: add a button in .skills-tabs (data-tab="xyz") + a new .skill-panel (data-panel="xyz") -->
-          </div>
-        </section>
+        <!-- NEW CATEGORY: add a button in .skills-tabs (data-tab="xyz") + a new .skill-panel (data-panel="xyz") -->
+      </div>
+    </section>
 
-      </div><!-- /LEFT COLUMN -->
+    <!-- =================================================================
+         7. PROJECTS  (same card design as Certifications)
+         ================================================================= -->
+    <section class="panel section-anchor" id="projects">
+      <div class="section-head">
+        <i class="fas fa-code head-icon"></i>
+        <div>
+          <h2 class="section-head__title">My Projects</h2>
+          <p class="section-head__sub">Real-world projects that showcase my skills in data, analytics and full-stack development.</p>
+        </div>
+      </div>
 
+      <div class="cards-grid cards-grid--3">
 
-      <!-- ###################################################################
-           RIGHT COLUMN : Projects · Certifications · Contact
-           ################################################################### -->
-      <div class="col col--right">
-
-        <!-- =================================================================
-             7. PROJECTS  (same card design as Certifications)
-             ================================================================= -->
-        <section class="panel section-anchor" id="projects">
-          <div class="section-head">
-            <div class="section-head__left">
-              <i class="fas fa-code head-icon"></i>
-              <div>
-                <h2 class="section-head__title">My Projects</h2>
-                <p class="section-head__sub">Real-world projects that showcase my skills in data, analytics and full-stack development.</p>
-              </div>
-            </div>
-            <a href="https://github.com/Sudhir831883?tab=repositories" target="_blank" rel="noopener" class="btn-sm">View All Projects <i class="fas fa-arrow-right"></i></a>
-          </div>
-
-          <div class="cards-grid">
-
-            <!-- ---------- PROJECT 1 : NPL ---------- -->
-            <article class="card card--project reveal">
-              <div class="card__thumb"><img src="./assets/images/project-npl.svg" alt="NPL – Nagirto Premier League" loading="lazy" /></div>
-              <div class="card__body">
-                <h3 class="card__title">NPL – Nagirto Premier League</h3>
-                <ul class="dot-list">
-                  <li>Full-stack cricket tournament management platform.</li>
-                  <li>Features: tournament, teams, auction, retention, matches &amp; live scores.</li>
-                  <li>Role-based access: Admin, Captain, Scorer and Viewer.</li>
-                  <li>Successfully used in a real tournament in 2026.</li>
-                </ul>
-                <div class="tags"><span class="tag">Flask</span><span class="tag">PostgreSQL</span><span class="tag">Socket.IO</span></div>
-                <div class="card__actions">
-                  <!-- TODO: replace "#" with real links -->
-                  <a href="https://nagirto.in/public/home" class="btn-sm btn-sm--accent">Live Demo <i class="fas fa-arrow-up-right-from-square"></i></a>
-                  <a href="#" class="btn-sm"><i class="fab fa-github"></i> GitHub</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- ---------- PROJECT 2 : JobGenie AI ---------- -->
-            <article class="card card--project reveal">
-              <div class="card__thumb"><img src="./assets/images/project-jobgenie.svg" alt="JobGenie AI" loading="lazy" /></div>
-              <div class="card__body">
-                <h3 class="card__title">JobGenie AI</h3>
-                <ul class="dot-list">
-                  <li>AI-powered job recommendation system.</li>
-                  <li>Analyzes resumes (PDF) and suggests best-fit job opportunities.</li>
-                  <li>Uses MLP (TF-IDF + Cosine Similarity) for smart matching.</li>
-                  <li>Resume analysis with skill extraction and insights.</li>
-                </ul>
-                <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Scikit-learn</span></div>
-                <div class="card__actions">
-                  <a href="#" class="btn-sm btn-sm--accent">Live Demo <i class="fas fa-arrow-up-right-from-square"></i></a>
-                  <a href="#" class="btn-sm"><i class="fab fa-github"></i> GitHub</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- ---------- PROJECT 3 : Sales Analytics Dashboard ---------- -->
-            <article class="card card--project reveal">
-              <div class="card__thumb"><img src="./assets/images/project-sales-dashboard.svg" alt="Sales Analytics Dashboard" loading="lazy" /></div>
-              <div class="card__body">
-                <h3 class="card__title">Sales Analytics Dashboard</h3>
-                <ul class="dot-list">
-                  <li>Interactive business analytics dashboard.</li>
-                  <li>Analyzes sales trends, customer behavior and revenue insights.</li>
-                  <li>Built with interactive visualizations and key KPIs.</li>
-                  <li>Helps in data-driven business decisions.</li>
-                </ul>
-                <div class="tags"><span class="tag">Power BI</span><span class="tag">SQL</span><span class="tag">Excel</span></div>
-                <div class="card__actions">
-                  <a href="#" class="btn-sm btn-sm--accent">Live Demo <i class="fas fa-arrow-up-right-from-square"></i></a>
-                  <a href="#" class="btn-sm"><i class="fab fa-github"></i> GitHub</a>
-                </div>
-              </div>
-            </article>
-
-            <!-- =============================================================
-                 OLD PROJECTS FROM YOUR PREVIOUS SITE (real demo links).
-                 To show them again: delete the comment-open and comment-close marker lines around the blocks.
-                 Also copy image/loc.png and image/hms.png into src/assets/images/
-                 ============================================================= -->
-            <!--
-            <article class="card card--project reveal">
-              <div class="card__thumb"><img src="./assets/images/loc.png" alt="Local Job Finder" loading="lazy" /></div>
-              <div class="card__body">
-                <h3 class="card__title">Local Job Finder</h3>
-                <ul class="dot-list">
-                  <li>Web platform connecting job seekers with local employers.</li>
-                  <li>Job search, user login and admin management.</li>
-                </ul>
-                <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span><span class="tag">PHP</span><span class="tag">MySQL</span></div>
-                <div class="card__actions">
-                  <a href="https://localjobfinder07.netlify.app/" target="_blank" rel="noopener" class="btn-sm btn-sm--accent">Live Demo <i class="fas fa-arrow-up-right-from-square"></i></a>
-                  <a href="https://github.com/Sudhir831883" target="_blank" rel="noopener" class="btn-sm"><i class="fab fa-github"></i> GitHub</a>
-                </div>
-              </div>
-            </article>
-
-            <article class="card card--project reveal">
-              <div class="card__thumb"><img src="./assets/images/hms.png" alt="MediCare HMS" loading="lazy" /></div>
-              <div class="card__body">
-                <h3 class="card__title">MediCare HMS</h3>
-                <ul class="dot-list">
-                  <li>Advanced Hospital Management System.</li>
-                  <li>Streamlines operations for patients, doctors and administrators.</li>
-                </ul>
-                <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span><span class="tag">PHP</span><span class="tag">MySQL</span></div>
-                <div class="card__actions">
-                  <a href="https://hospitalhms07.netlify.app/" target="_blank" rel="noopener" class="btn-sm btn-sm--accent">Live Demo <i class="fas fa-arrow-up-right-from-square"></i></a>
-                  <a href="https://github.com/Sudhir831883" target="_blank" rel="noopener" class="btn-sm"><i class="fab fa-github"></i> GitHub</a>
-                </div>
-              </div>
-            </article>
-            -->
-
-            <!-- =============================================================
-                 PROJECT CARD TEMPLATE  (copy → paste above this comment → edit)
-                 =============================================================
-            <article class="card card--project reveal">
-              <div class="card__thumb"><img src="./assets/images/YOUR-IMAGE.png" alt="Project name" loading="lazy" /></div>
-              <div class="card__body">
-                <h3 class="card__title">Project Title</h3>
-                <ul class="dot-list">
-                  <li>Point 1</li>
-                  <li>Point 2</li>
-                  <li>Point 3</li>
-                </ul>
-                <div class="tags"><span class="tag">Tech 1</span><span class="tag">Tech 2</span></div>
-                <div class="card__actions">
-                  <a href="LIVE-URL" target="_blank" rel="noopener" class="btn-sm btn-sm--accent">Live Demo <i class="fas fa-arrow-up-right-from-square"></i></a>
-                  <a href="GITHUB-URL" target="_blank" rel="noopener" class="btn-sm"><i class="fab fa-github"></i> GitHub</a>
-                </div>
-              </div>
-            </article>
-            ============================================================= -->
-
-          </div>
-        </section>
-
-        <!-- =================================================================
-             8. CERTIFICATIONS  (exactly the same card system as Projects)
-             Logos: src/assets/certificates/  (replace with official logos if you like)
-             ================================================================= -->
-        <section class="panel section-anchor" id="certifications">
-          <div class="section-head">
-            <div class="section-head__left">
-              <i class="fas fa-medal head-icon"></i>
-              <div>
-                <h2 class="section-head__title">Certifications</h2>
-                <p class="section-head__sub">Professional certifications that validate my skills and knowledge.</p>
-              </div>
-            </div>
-            <a href="https://www.linkedin.com/in/sudhir-kumar-287b902b2/" target="_blank" rel="noopener" class="btn-sm">View All Certificates <i class="fas fa-arrow-right"></i></a>
-          </div>
-
-          <div class="cards-grid">
-
-            <!-- ---------- CERT 1 : Oracle ---------- -->
-            <article class="card card--cert reveal">
-              <div class="card__thumb">
-                <img src="./assets/certificates/oracle.svg" alt="Oracle" loading="lazy" />
-                <i class="fas fa-medal card__medal"></i>
-              </div>
-              <div class="card__body">
-                <h3 class="card__title">Oracle Cloud Data Science Professional</h3>
-                <ul class="dot-list">
-                  <li>Issued by: Oracle</li>
-                  <li>Valid till: Oct 28, 2027</li>
-                </ul>
-                <div class="card__actions">
-                  <a href="https://drive.google.com/file/d/1y3jMMM6Gw5axfZSOKUypn7-QmWQ9u1wL/view?usp=sharing" target="_blank" rel="noopener" class="btn-sm btn-sm--accent btn-sm--wide">View Credential <i class="fas fa-arrow-up-right-from-square"></i></a>
-                </div>
-              </div>
-            </article>
-
-            <!-- ---------- CERT 2 : IBM ---------- -->
-            <article class="card card--cert reveal">
-              <div class="card__thumb">
-                <img src="./assets/certificates/ibm.svg" alt="IBM" loading="lazy" />
-                <i class="fas fa-medal card__medal"></i>
-              </div>
-              <div class="card__body">
-                <h3 class="card__title">Python 101 for Data Science</h3>
-                <ul class="dot-list">
-                  <li>Issued by: IBM</li>
-                  <li>Year: 2025</li>
-                </ul>
-                <div class="card__actions">
-                  <a href="https://courses.cognitiveclass.ai/certificates/847c3da368d444588b033728f0857bde" target="_blank" rel="noopener" class="btn-sm btn-sm--accent btn-sm--wide">View Credential <i class="fas fa-arrow-up-right-from-square"></i></a>
-                </div>
-              </div>
-            </article>
-
-            <!-- ---------- CERT 3 : Simplilearn ---------- -->
-            <article class="card card--cert reveal">
-              <div class="card__thumb">
-                <img src="./assets/certificates/simplilearn.svg" alt="Simplilearn" loading="lazy" />
-                <i class="fas fa-medal card__medal"></i>
-              </div>
-              <div class="card__body">
-                <h3 class="card__title">Introduction to Data Analytics</h3>
-                <ul class="dot-list">
-                  <li>Issued by: Simplilearn</li>
-                  <li>Year: 2025</li>
-                </ul>
-                <div class="card__actions">
-                  <a href="https://simpli-web.app.link/e/xs5Uc9zgWXb" target="_blank" rel="noopener" class="btn-sm btn-sm--accent btn-sm--wide">View Credential <i class="fas fa-arrow-up-right-from-square"></i></a>
-                </div>
-              </div>
-            </article>
-
-            <!-- =============================================================
-                 YOUR OTHER REAL CERTIFICATES (links from your old site).
-                 To show: remove the comment-open and comment-close marker lines. Logos: use any image in assets/certificates/
-                 ============================================================= -->
-            <!--
-            <article class="card card--cert reveal">
-              <div class="card__thumb"><img src="./assets/certificates/simplilearn.svg" alt="Simplilearn" loading="lazy" /><i class="fas fa-medal card__medal"></i></div>
-              <div class="card__body">
-                <h3 class="card__title">Introduction to MS Excel</h3>
-                <ul class="dot-list"><li>Issued by: Simplilearn</li><li>Year: 2025</li></ul>
-                <div class="card__actions"><a href="https://simpli-web.app.link/e/HIygIAeQ1Xb" target="_blank" rel="noopener" class="btn-sm btn-sm--accent btn-sm--wide">View Credential <i class="fas fa-arrow-up-right-from-square"></i></a></div>
-              </div>
-            </article>
-
-            <article class="card card--cert reveal">
-              <div class="card__thumb"><img src="./assets/images/Codeninja.png" alt="Coding Ninjas" loading="lazy" /><i class="fas fa-medal card__medal"></i></div>
-              <div class="card__body">
-                <h3 class="card__title">Tech Blitz Hackathon</h3>
-                <ul class="dot-list"><li>Issued by: Coding Ninjas</li><li>Year: 2025</li></ul>
-                <div class="card__actions"><a href="https://drive.google.com/file/d/1vqHoRaqV1sSwVczg4bu_9H-Bg-CDAWn_/view?usp=sharing" target="_blank" rel="noopener" class="btn-sm btn-sm--accent btn-sm--wide">View Credential <i class="fas fa-arrow-up-right-from-square"></i></a></div>
-              </div>
-            </article>
-            -->
-
-            <!-- =============================================================
-                 CERTIFICATE CARD TEMPLATE  (copy → paste above this comment → edit)
-                 =============================================================
-            <article class="card card--cert reveal">
-              <div class="card__thumb">
-                <img src="./assets/certificates/YOUR-LOGO.svg" alt="Provider" loading="lazy" />
-                <i class="fas fa-medal card__medal"></i>
-              </div>
-              <div class="card__body">
-                <h3 class="card__title">Certificate Title</h3>
-                <ul class="dot-list">
-                  <li>Issued by: Organization</li>
-                  <li>Year: 2025</li>
-                </ul>
-                <div class="card__actions">
-                  <a href="CREDENTIAL-URL" target="_blank" rel="noopener" class="btn-sm btn-sm--accent btn-sm--wide">View Credential <i class="fas fa-arrow-up-right-from-square"></i></a>
-                </div>
-              </div>
-            </article>
-            ============================================================= -->
-
-          </div>
-        </section>
-
-        <!-- =================================================================
-             9. CONTACT  (info + Web3Forms contact form – functionality preserved)
-             ================================================================= -->
-        <section class="panel section-anchor reveal" id="contact">
-          <div class="section-head section-head--compact">
-            <div class="section-head__left">
-              <i class="fas fa-paper-plane head-icon"></i>
-              <div>
-                <h2 class="section-head__title">Get In Touch</h2>
-                <p class="section-head__sub">Let's discuss opportunities, projects or just say hi!</p>
-              </div>
+        <!-- ---------- PROJECT 1 : NPL ---------- -->
+        <article class="card card--project reveal">
+          <div class="card__thumb"><img src="./assets/images/project-npl.svg" alt="NPL – Nagirto Premier League" loading="lazy" /></div>
+          <div class="card__body">
+            <h3 class="card__title">NPL – Nagirto Premier League</h3>
+            <ul class="dot-list">
+              <li>Full-stack cricket tournament management platform.</li>
+              <li>Features: tournament, teams, auction, retention, matches &amp; live scores.</li>
+              <li>Role-based access: Admin, Captain, Scorer, Viewer.</li>
+              <li>Successfully used in a real tournament in 2026.</li>
+            </ul>
+            <div class="tags"><span class="tag">Flask</span><span class="tag">PostgreSQL</span><span class="tag">Socket.IO</span><span class="tag">HTML/CSS/JS</span></div>
+            <div class="card__actions">
+              <!-- TODO: replace "#" with real links -->
+              <a href="#" class="btn-sm btn-sm--accent">Live Demo <i class="fas fa-arrow-up-right-from-square"></i></a>
+              <a href="#" class="btn-sm"><i class="fab fa-github"></i> GitHub</a>
             </div>
           </div>
+        </article>
 
-          <div class="contact-body">
-
-            <!-- Left: contact details + social links -->
-            <div class="contact-info">
-              <div class="contact-item">
-                <span class="contact-item__icon"><i class="fas fa-envelope"></i></span>
-                <div>
-                  <h3 class="contact-item__label">Email</h3>
-                  <a class="contact-item__value" href="mailto:kumarsudhir831883@gmail.com">kumarsudhir831883@gmail.com</a>
-                </div>
-              </div>
-              <div class="contact-item">
-                <span class="contact-item__icon"><i class="fas fa-phone"></i></span>
-                <div>
-                  <h3 class="contact-item__label">Phone</h3>
-                  <a class="contact-item__value" href="tel:+918318835849">+91 8318835849</a>
-                </div>
-              </div>
-              <div class="contact-item">
-                <span class="contact-item__icon"><i class="fas fa-location-dot"></i></span>
-                <div>
-                  <h3 class="contact-item__label">Location</h3>
-                  <p class="contact-item__value">Koderma, Jharkhand, India</p>
-                </div>
-              </div>
-
-              <div class="contact-socials">
-                <a href="https://www.linkedin.com/in/sudhir-kumar-287b902b2/" target="_blank" rel="noopener" class="social-btn social-btn--lg" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
-                <a href="https://github.com/Sudhir831883" target="_blank" rel="noopener" class="social-btn social-btn--lg" aria-label="GitHub"><i class="fab fa-github"></i></a>
-                <a href="https://x.com/Sudhir0739?t=413csUBOD17fW9-r5KgO_g&s=09" target="_blank" rel="noopener" class="social-btn social-btn--lg" aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
-                <a href="https://youtube.com" target="_blank" rel="noopener" class="social-btn social-btn--lg" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
-              </div>
+        <!-- ---------- PROJECT 2 : JobGenie AI ---------- -->
+        <article class="card card--project reveal">
+          <div class="card__thumb"><img src="./assets/images/project-jobgenie.svg" alt="JobGenie AI" loading="lazy" /></div>
+          <div class="card__body">
+            <h3 class="card__title">JobGenie AI</h3>
+            <ul class="dot-list">
+              <li>AI-powered job recommendation system.</li>
+              <li>Analyzes resumes (PDF) and suggests best-fit jobs.</li>
+              <li>Uses ML (TF-IDF + Cosine Similarity) for matching.</li>
+              <li>Resume analysis with skill extraction and insights.</li>
+            </ul>
+            <div class="tags"><span class="tag">Python</span><span class="tag">Flask</span><span class="tag">Scikit-learn</span><span class="tag">TF-IDF</span></div>
+            <div class="card__actions">
+              <a href="#" class="btn-sm btn-sm--accent">Live Demo <i class="fas fa-arrow-up-right-from-square"></i></a>
+              <a href="#" class="btn-sm"><i class="fab fa-github"></i> GitHub</a>
             </div>
-
-            <div class="contact-divider" aria-hidden="true"></div>
-
-            <!-- Right: Web3Forms form (same key + endpoint as your old site; sent via script.js) -->
-            <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
-              <input type="hidden" name="access_key" value="7de39006-605c-42cc-9965-91f1078fb050" />
-              <input type="hidden" name="redirect" value="https://web3forms.com/success" />
-
-              <div class="form-row">
-                <input class="field" type="text" name="name" placeholder="Your Name" aria-label="Your name" required />
-                <input class="field" type="email" name="email" placeholder="Your Email" aria-label="Your email" required />
-              </div>
-              <input class="field" type="text" name="subject" placeholder="Subject" aria-label="Subject" required />
-              <textarea class="field" name="message" rows="4" placeholder="Your Message" aria-label="Your message" required></textarea>
-
-              <button type="submit" class="btn btn--primary btn--block" id="sendBtn">
-                <span>Send Message</span> <i class="fas fa-paper-plane"></i>
-              </button>
-            </form>
           </div>
-        </section>
+        </article>
 
-      </div><!-- /RIGHT COLUMN -->
-    </div><!-- /main-grid -->
+        <!-- ---------- PROJECT 3 : Sales Analytics Dashboard ---------- -->
+        <article class="card card--project reveal">
+          <div class="card__thumb"><img src="./assets/images/project-sales-dashboard.svg" alt="Sales Analytics Dashboard" loading="lazy" /></div>
+          <div class="card__body">
+            <h3 class="card__title">Sales Analytics Dashboard</h3>
+            <ul class="dot-list">
+              <li>Interactive business analytics dashboard.</li>
+              <li>Analyzes sales trends, customer behavior &amp; revenue.</li>
+              <li>Built with interactive visualizations and key KPIs.</li>
+              <li>Helps in data-driven business decisions.</li>
+            </ul>
+            <div class="tags"><span class="tag">Power BI</span><span class="tag">SQL</span><span class="tag">Excel</span><span class="tag">Python</span></div>
+            <div class="card__actions">
+              <a href="#" class="btn-sm btn-sm--accent">Live Demo <i class="fas fa-arrow-up-right-from-square"></i></a>
+              <a href="#" class="btn-sm"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- =============================================================
+             OLD PROJECTS FROM YOUR PREVIOUS SITE (real demo links).
+             To show them again: delete the comment-open and comment-close marker lines around the blocks.
+             (images loc.png / hms.png are already inside assets/images/)
+             ============================================================= -->
+        <!--
+        <article class="card card--project reveal">
+          <div class="card__thumb"><img src="./assets/images/loc.png" alt="Local Job Finder" loading="lazy" /></div>
+          <div class="card__body">
+            <h3 class="card__title">Local Job Finder</h3>
+            <ul class="dot-list">
+              <li>Web platform connecting job seekers with local employers.</li>
+              <li>Job search, user login and admin management.</li>
+            </ul>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span><span class="tag">PHP</span><span class="tag">MySQL</span></div>
+            <div class="card__actions">
+              <a href="https://localjobfinder07.netlify.app/" target="_blank" rel="noopener" class="btn-sm btn-sm--accent">Live Demo <i class="fas fa-arrow-up-right-from-square"></i></a>
+              <a href="https://github.com/Sudhir831883" target="_blank" rel="noopener" class="btn-sm"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+          </div>
+        </article>
+
+        <article class="card card--project reveal">
+          <div class="card__thumb"><img src="./assets/images/hms.png" alt="MediCare HMS" loading="lazy" /></div>
+          <div class="card__body">
+            <h3 class="card__title">MediCare HMS</h3>
+            <ul class="dot-list">
+              <li>Advanced Hospital Management System.</li>
+              <li>Streamlines operations for patients, doctors and administrators.</li>
+            </ul>
+            <div class="tags"><span class="tag">HTML</span><span class="tag">CSS</span><span class="tag">JS</span><span class="tag">PHP</span><span class="tag">MySQL</span></div>
+            <div class="card__actions">
+              <a href="https://hospitalhms07.netlify.app/" target="_blank" rel="noopener" class="btn-sm btn-sm--accent">Live Demo <i class="fas fa-arrow-up-right-from-square"></i></a>
+              <a href="https://github.com/Sudhir831883" target="_blank" rel="noopener" class="btn-sm"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+          </div>
+        </article>
+        -->
+
+        <!-- =============================================================
+             PROJECT CARD TEMPLATE  (copy → paste above this comment → edit)
+             =============================================================
+        <article class="card card--project reveal">
+          <div class="card__thumb"><img src="./assets/images/YOUR-IMAGE.png" alt="Project name" loading="lazy" /></div>
+          <div class="card__body">
+            <h3 class="card__title">Project Title</h3>
+            <ul class="dot-list">
+              <li>Point 1</li>
+              <li>Point 2</li>
+              <li>Point 3</li>
+            </ul>
+            <div class="tags"><span class="tag">Tech 1</span><span class="tag">Tech 2</span></div>
+            <div class="card__actions">
+              <a href="LIVE-URL" target="_blank" rel="noopener" class="btn-sm btn-sm--accent">Live Demo <i class="fas fa-arrow-up-right-from-square"></i></a>
+              <a href="GITHUB-URL" target="_blank" rel="noopener" class="btn-sm"><i class="fab fa-github"></i> GitHub</a>
+            </div>
+          </div>
+        </article>
+        ============================================================= -->
+
+      </div>
+    </section>
+
+    <!-- =================================================================
+         8. CERTIFICATIONS  (exactly the same card system as Projects)
+         Logos: assets/certificates/  (replace with official logos if you like)
+         ================================================================= -->
+    <section class="panel section-anchor" id="certifications">
+      <div class="section-head">
+        <i class="fas fa-medal head-icon"></i>
+        <div>
+          <h2 class="section-head__title">Certifications</h2>
+          <p class="section-head__sub">Professional certifications that validate my skills and knowledge.</p>
+        </div>
+      </div>
+
+      <div class="cards-grid cards-grid--4">
+
+        <!-- ---------- CERT 1 : Oracle ---------- -->
+        <article class="card card--cert reveal">
+          <div class="card__thumb">
+            <img src="./assets/certificates/oracle.svg" alt="Oracle" loading="lazy" />
+            <i class="fas fa-medal card__medal"></i>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Oracle Cloud Data Science Professional</h3>
+            <ul class="dot-list">
+              <li>Issued by: Oracle</li>
+              <li>Valid till: Oct 28, 2027</li>
+            </ul>
+            <div class="card__actions">
+              <a href="https://drive.google.com/file/d/1y3jMMM6Gw5axfZSOKUypn7-QmWQ9u1wL/view?usp=sharing" target="_blank" rel="noopener" class="btn-sm btn-sm--accent btn-sm--wide">View Credential <i class="fas fa-arrow-up-right-from-square"></i></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ---------- CERT 2 : IBM ---------- -->
+        <article class="card card--cert reveal">
+          <div class="card__thumb">
+            <img src="./assets/certificates/ibm.svg" alt="IBM" loading="lazy" />
+            <i class="fas fa-medal card__medal"></i>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Python 101 for Data Science</h3>
+            <ul class="dot-list">
+              <li>Issued by: IBM</li>
+              <li>Year: 2025</li>
+            </ul>
+            <div class="card__actions">
+              <a href="https://courses.cognitiveclass.ai/certificates/847c3da368d444588b033728f0857bde" target="_blank" rel="noopener" class="btn-sm btn-sm--accent btn-sm--wide">View Credential <i class="fas fa-arrow-up-right-from-square"></i></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ---------- CERT 3 : Simplilearn – Data Analytics ---------- -->
+        <article class="card card--cert reveal">
+          <div class="card__thumb">
+            <img src="./assets/certificates/simplilearn.svg" alt="Simplilearn" loading="lazy" />
+            <i class="fas fa-medal card__medal"></i>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Introduction to Data Analytics</h3>
+            <ul class="dot-list">
+              <li>Issued by: Simplilearn</li>
+              <li>Year: 2025</li>
+            </ul>
+            <div class="card__actions">
+              <a href="https://simpli-web.app.link/e/xs5Uc9zgWXb" target="_blank" rel="noopener" class="btn-sm btn-sm--accent btn-sm--wide">View Credential <i class="fas fa-arrow-up-right-from-square"></i></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- ---------- CERT 4 : Microsoft Excel (via Simplilearn) ---------- -->
+        <article class="card card--cert reveal">
+          <div class="card__thumb">
+            <img src="./assets/certificates/microsoft.svg" alt="Microsoft" loading="lazy" />
+            <i class="fas fa-medal card__medal"></i>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Introduction to MS Excel</h3>
+            <ul class="dot-list">
+              <li>Issued by: Simplilearn x Microsoft</li>
+              <li>Year: 2025</li>
+            </ul>
+            <div class="card__actions">
+              <a href="https://simpli-web.app.link/e/HIygIAeQ1Xb" target="_blank" rel="noopener" class="btn-sm btn-sm--accent btn-sm--wide">View Credential <i class="fas fa-arrow-up-right-from-square"></i></a>
+            </div>
+          </div>
+        </article>
+
+        <!-- =============================================================
+             OTHER REAL CERTIFICATE FROM YOUR OLD SITE (hidden). To show: remove the
+             comment-open and comment-close marker lines around the block.
+             ============================================================= -->
+        <!--
+        <article class="card card--cert reveal">
+          <div class="card__thumb"><img src="./assets/images/Codeninja.png" alt="Coding Ninjas" loading="lazy" /><i class="fas fa-medal card__medal"></i></div>
+          <div class="card__body">
+            <h3 class="card__title">Tech Blitz Hackathon</h3>
+            <ul class="dot-list"><li>Issued by: Coding Ninjas</li><li>Year: 2025</li></ul>
+            <div class="card__actions"><a href="https://drive.google.com/file/d/1vqHoRaqV1sSwVczg4bu_9H-Bg-CDAWn_/view?usp=sharing" target="_blank" rel="noopener" class="btn-sm btn-sm--accent btn-sm--wide">View Credential <i class="fas fa-arrow-up-right-from-square"></i></a></div>
+          </div>
+        </article>
+        -->
+
+        <!-- =============================================================
+             CERTIFICATE CARD TEMPLATE  (copy → paste above this comment → edit)
+             =============================================================
+        <article class="card card--cert reveal">
+          <div class="card__thumb">
+            <img src="./assets/certificates/YOUR-LOGO.svg" alt="Provider" loading="lazy" />
+            <i class="fas fa-medal card__medal"></i>
+          </div>
+          <div class="card__body">
+            <h3 class="card__title">Certificate Title</h3>
+            <ul class="dot-list">
+              <li>Issued by: Organization</li>
+              <li>Year: 2025</li>
+            </ul>
+            <div class="card__actions">
+              <a href="CREDENTIAL-URL" target="_blank" rel="noopener" class="btn-sm btn-sm--accent btn-sm--wide">View Credential <i class="fas fa-arrow-up-right-from-square"></i></a>
+            </div>
+          </div>
+        </article>
+        ============================================================= -->
+
+      </div>
+    </section>
+
+    <!-- =================================================================
+         9. CONTACT  (info + Web3Forms contact form – functionality preserved)
+         ================================================================= -->
+    <section class="panel section-anchor reveal" id="contact">
+      <div class="section-head section-head--compact">
+        <i class="fas fa-paper-plane head-icon"></i>
+        <div>
+          <h2 class="section-head__title">Get In Touch</h2>
+          <p class="section-head__sub">Let's discuss opportunities, projects or just say hi!</p>
+        </div>
+      </div>
+
+      <div class="contact-body">
+
+        <!-- Left: contact details + social links -->
+        <div class="contact-info">
+          <div class="contact-item">
+            <span class="contact-item__icon"><i class="fas fa-envelope"></i></span>
+            <div>
+              <h3 class="contact-item__label">Email</h3>
+              <a class="contact-item__value" href="mailto:kumarsudhir831883@gmail.com">kumarsudhir831883@gmail.com</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item__icon"><i class="fas fa-phone"></i></span>
+            <div>
+              <h3 class="contact-item__label">Phone</h3>
+              <a class="contact-item__value" href="tel:+918318835849">+91 8318835849</a>
+            </div>
+          </div>
+          <div class="contact-item">
+            <span class="contact-item__icon"><i class="fas fa-location-dot"></i></span>
+            <div>
+              <h3 class="contact-item__label">Location</h3>
+              <p class="contact-item__value">Koderma, Jharkhand, India</p>
+            </div>
+          </div>
+
+          <div class="contact-socials">
+            <a href="https://www.linkedin.com/in/sudhir-kumar-287b902b2/" target="_blank" rel="noopener" class="social-btn social-btn--lg" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+            <a href="https://github.com/Sudhir831883" target="_blank" rel="noopener" class="social-btn social-btn--lg" aria-label="GitHub"><i class="fab fa-github"></i></a>
+            <a href="https://x.com/Sudhir0739?t=413csUBOD17fW9-r5KgO_g&s=09" target="_blank" rel="noopener" class="social-btn social-btn--lg" aria-label="X (Twitter)"><i class="fab fa-x-twitter"></i></a>
+            <a href="https://youtube.com" target="_blank" rel="noopener" class="social-btn social-btn--lg" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+            <a href="mailto:kumarsudhir831883@gmail.com" class="social-btn social-btn--lg" aria-label="Email"><i class="far fa-envelope"></i></a>
+          </div>
+        </div>
+
+        <div class="contact-divider" aria-hidden="true"></div>
+
+        <!-- Right: Web3Forms form (same key + endpoint as your old site; sent via script.js) -->
+        <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+          <input type="hidden" name="access_key" value="7de39006-605c-42cc-9965-91f1078fb050" />
+          <input type="hidden" name="redirect" value="https://web3forms.com/success" />
+
+          <div class="form-row">
+            <label class="field-wrap"><i class="far fa-user"></i><input class="field" type="text" name="name" placeholder="Your Name" aria-label="Your name" required /></label>
+            <label class="field-wrap"><i class="far fa-envelope"></i><input class="field" type="email" name="email" placeholder="Your Email" aria-label="Your email" required /></label>
+          </div>
+          <label class="field-wrap"><i class="fas fa-tag"></i><input class="field" type="text" name="subject" placeholder="Subject" aria-label="Subject" required /></label>
+          <label class="field-wrap field-wrap--area"><i class="far fa-comment-dots"></i><textarea class="field" name="message" rows="3" placeholder="Your Message" aria-label="Your message" required></textarea></label>
+
+          <button type="submit" class="btn btn--primary btn--block" id="sendBtn">
+            <i class="fas fa-paper-plane"></i> <span>Send Message</span>
+          </button>
+        </form>
+      </div>
+    </section>
+
   </main>
 
   <!-- =====================================================================
