@@ -19,12 +19,13 @@
   animation: glowDrift 9s ease-in-out infinite alternate;
   will-change: transform;
 }
-.hero__wave path { fill: none; stroke: url(#waveGrad); stroke-width: 1.6; }
-.hero__wave path:nth-child(2) { opacity: 0.7; }
-.hero__wave path:nth-child(3) { opacity: 0.5; }
-.hero__wave path:nth-child(4) { opacity: 0.35; }
-.hero__wave { animation: waveFlow 12s ease-in-out infinite alternate; will-change: transform; }
+.hero__wave path { fill: none; stroke: url(#waveGrad); stroke-width: 1.8; vector-effect: non-scaling-stroke; }
+.hero__wave path:nth-of-type(3) { opacity: 0.6; }
+.hero__wave path:nth-of-type(4) { opacity: 0.4; }
+.hero__wave .dots { stroke: url(#waveDot); stroke-width: 3.2; stroke-linecap: round; stroke-dasharray: 0.1 6; }
+.hero__wave .dots--sm { stroke-width: 2; stroke-dasharray: 0.1 9; }
 .hero__wave .wave-fill { fill: url(#waveFill); stroke: none; }
+.hero__wave { animation: waveFlow 12s ease-in-out infinite alternate; will-change: transform; }
 @keyframes glowDrift { from { transform: translate3d(-3%, 2%, 0) scale(1); } to { transform: translate3d(4%, -3%, 0) scale(1.08); } }
 @keyframes waveFlow { from { transform: translate3d(-1.5%, 0, 0); } to { transform: translate3d(1.5%, -6px, 0); } }
 
@@ -32,16 +33,8 @@
 .hello-badge .wave { animation: wave 2.6s ease-in-out infinite; }
 @keyframes wave { 0%, 60%, 100% { transform: rotate(0); } 10%, 30% { transform: rotate(14deg); } 20%, 40% { transform: rotate(-8deg); } 50% { transform: rotate(10deg); } }
 
-.hero__chart { animation: floatY 5s ease-in-out infinite; }
-@keyframes floatY { 0%, 100% { translate: 0 0; } 50% { translate: 0 -8px; } }
 
-.hex-frame { animation: hexPulse 4s ease-in-out infinite; }
-@keyframes hexPulse { 0%, 100% { filter: drop-shadow(0 0 8px rgba(0, 190, 255, 0.55)); } 50% { filter: drop-shadow(0 0 18px rgba(0, 210, 255, 0.95)); } }
 
-.chart-card__bars i { animation: barGrow 1.4s var(--ease) both; }
-.chart-card__bars i:nth-child(odd)  { animation-delay: 0.15s; }
-.chart-card__bars i:nth-child(even) { animation-delay: 0.3s; }
-@keyframes barGrow { from { transform: scaleY(0); } to { transform: scaleY(1); } }
 
 .stat-card { animation: statIn 0.8s var(--ease) both; }
 .stat-card:nth-child(2) { animation-delay: 0.12s; }
@@ -67,3 +60,14 @@
   *, *::before, *::after { animation: none !important; transition-duration: 0.01ms !important; }
   .js .reveal { opacity: 1; transform: none; }
 }
+
+/* ---------- TECH FRAME animations (subtle) ---------- */
+.tf-dots { transform-box: view-box; transform-origin: 50% 50%; animation: tfSpin 70s linear infinite; }
+.tf-arcs { animation: tfPulse 4.5s ease-in-out infinite; }
+.tf__tile { animation: tfFloat 5s ease-in-out infinite; }
+.tf__tile--chart { animation-delay: -1.2s; }
+.tf__tile--db    { animation-delay: -2.4s; }
+.tf__tile--ai    { animation-delay: -3.6s; }
+@keyframes tfSpin  { to { transform: rotate(360deg); } }
+@keyframes tfPulse { 0%, 100% { opacity: 0.8; } 50% { opacity: 1; } }
+@keyframes tfFloat { 0%, 100% { translate: 0 0; } 50% { translate: 0 -7px; } }

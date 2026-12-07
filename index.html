@@ -77,24 +77,36 @@
 
       <!-- Animated glow + flowing neon waves (full browser width) -->
       <div class="hero__bg" aria-hidden="true">
-        <svg class="hero__wave" viewBox="0 0 1440 220" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+        <svg class="hero__wave" viewBox="0 0 1440 260" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="waveGrad" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0" stop-color="#168bff" stop-opacity="0" />
-              <stop offset="0.35" stop-color="#00d9ff" stop-opacity="0.95" />
-              <stop offset="0.7" stop-color="#168bff" stop-opacity="0.9" />
-              <stop offset="1" stop-color="#00d9ff" stop-opacity="0" />
+              <stop offset="0" stop-color="#168bff" stop-opacity="0.15" />
+              <stop offset="0.3" stop-color="#00d9ff" stop-opacity="0.9" />
+              <stop offset="0.7" stop-color="#2a8cff" stop-opacity="0.95" />
+              <stop offset="1" stop-color="#00d9ff" stop-opacity="0.9" />
+            </linearGradient>
+            <linearGradient id="waveDot" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0" stop-color="#4db8ff" stop-opacity="0.95" />
+              <stop offset="0.25" stop-color="#168bff" stop-opacity="0.15" />
+              <stop offset="0.75" stop-color="#168bff" stop-opacity="0.15" />
+              <stop offset="1" stop-color="#7fdcff" stop-opacity="1" />
             </linearGradient>
             <linearGradient id="waveFill" x1="0" y1="0" x2="0" y2="1">
-              <stop offset="0" stop-color="#0a7cff" stop-opacity="0.28" />
+              <stop offset="0" stop-color="#0a7cff" stop-opacity="0.30" />
               <stop offset="1" stop-color="#0a7cff" stop-opacity="0" />
             </linearGradient>
           </defs>
-          <path class="wave-fill" d="M0,120 C240,40 480,190 720,115 C960,40 1200,170 1440,85 L1440,220 L0,220 Z" />
-          <path d="M0,120 C240,40 480,190 720,115 C960,40 1200,170 1440,85" />
-          <path d="M0,140 C260,70 500,200 740,135 C980,70 1210,185 1440,110" />
-          <path d="M0,158 C280,100 520,210 760,155 C1000,100 1220,195 1440,130" />
-          <path d="M0,175 C300,130 540,215 780,172 C1020,130 1230,205 1440,150" />
+          <!-- soft glow under the main wave -->
+          <path class="wave-fill" d="M0,120 C200,150 430,196 720,192 C1010,188 1230,150 1440,56 L1440,260 L0,260 Z" />
+          <!-- glowing lines -->
+          <path d="M0,120 C200,150 430,196 720,192 C1010,188 1230,150 1440,56" />
+          <path d="M0,136 C220,168 450,208 740,203 C1030,198 1240,166 1440,84" />
+          <path d="M0,152 C240,184 470,220 760,214 C1050,208 1250,182 1440,112" />
+          <!-- dotted particle waves (dense at both edges) -->
+          <path class="dots" d="M0,104 C200,136 430,182 720,178 C1010,174 1230,134 1440,34" />
+          <path class="dots" d="M0,92 C200,124 430,170 720,166 C1010,162 1230,120 1440,18" />
+          <path class="dots dots--sm" d="M0,128 C210,160 440,202 730,197 C1020,192 1235,158 1440,70" />
+          <path class="dots dots--sm" d="M0,80 C200,112 430,158 720,154 C1010,150 1230,106 1440,2" />
         </svg>
       </div>
 
@@ -133,28 +145,67 @@
 
       <!-- Hero visual: neon hex frame + transparent cutout portrait + floating chart -->
       <div class="hero__visual">
-        <div class="portrait">
-          <div class="portrait__frame" aria-hidden="true">
-            <svg class="hex-frame" viewBox="0 0 300 340" xmlns="http://www.w3.org/2000/svg">
-              <polygon class="hex-outer" points="150,6 288,86 288,254 150,334 12,254 12,86" />
-              <polygon class="hex-inner" points="150,26 270,96 270,244 150,314 30,244 30,96" />
-              <circle class="hex-dot" cx="150" cy="6" r="4" />
-              <circle class="hex-dot" cx="288" cy="86" r="3" />
-              <circle class="hex-dot" cx="12" cy="254" r="3" />
-            </svg>
-          </div>
-          <!-- Your real photo (background removed) – file: assets/images/profile-cutout.png -->
-          <img class="portrait__img" src="./assets/images/profile-cutout.png" alt="Sudhir Kumar – Data Analyst" width="648" height="816" />
-        </div>
+        <!-- ======= TECH FRAME: photo + double HUD rings + 4 floating icons ======= -->
+        <div class="tf">
 
-        <!-- Floating analytics card -->
-        <div class="hero__chart chart-card" aria-hidden="true">
-          <div class="chart-card__bars">
-            <i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i>
-          </div>
-          <svg class="chart-card__line" viewBox="0 0 100 14" preserveAspectRatio="none">
-            <polyline points="0,12 12,9 24,10 36,6 48,7 60,4 72,5 84,2 100,1" fill="none" stroke="#7fe9ff" stroke-width="1.4" />
+          <!-- Rings (back layer) -->
+          <svg class="tf__rings" viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <defs>
+              <radialGradient id="tfGlow" cx="0.5" cy="0.5" r="0.5">
+                <stop offset="0.55" stop-color="#0a7cff" stop-opacity="0.28" />
+                <stop offset="1" stop-color="#0a7cff" stop-opacity="0" />
+              </radialGradient>
+            </defs>
+            <circle cx="200" cy="200" r="190" fill="url(#tfGlow)" />
+
+            <!-- outer dotted ring (slowly rotates) + 4 small markers -->
+            <g class="tf-dots">
+              <circle class="tf-dotted" cx="200" cy="200" r="166" />
+              <rect class="tf-mark" x="30" y="197" width="6" height="6" />
+              <rect class="tf-mark" x="364" y="197" width="6" height="6" />
+              <rect class="tf-mark" x="197" y="30" width="6" height="6" />
+              <rect class="tf-mark" x="197" y="364" width="6" height="6" />
+            </g>
+
+            <!-- thin outer ring + thick HUD ring track -->
+            <circle class="tf-thin" cx="200" cy="200" r="158" />
+            <circle class="tf-track" cx="200" cy="200" r="146" />
+
+            <!-- bright HUD arcs -->
+            <g class="tf-arcs">
+              <path class="tf-arc" d="M145.3,64.6 A146,146 0 0 1 254.7,64.6" />
+              <path class="tf-arc tf-arc--mid" d="M264.0,68.8 A146,146 0 0 1 315.0,110.1" />
+              <path class="tf-arc" d="M341.7,164.7 A146,146 0 0 1 323.8,277.4" />
+              <path class="tf-arc" d="M311.8,293.8 A146,146 0 0 1 289.9,315.0" />
+              <path class="tf-arc" d="M254.7,335.4 A146,146 0 0 1 145.3,335.4" />
+              <path class="tf-arc tf-arc--mid" d="M106.2,311.8 A146,146 0 0 1 79.0,281.6" />
+              <path class="tf-arc" d="M57.2,230.4 A146,146 0 0 1 98.6,95.0" />
+              <path class="tf-arc" d="M110.1,85.0 A146,146 0 0 1 131.5,71.1" />
+            </g>
+
+            <!-- inner bright ring (around the photo) -->
+            <circle class="tf-inner" cx="200" cy="200" r="131" />
           </svg>
+
+          <!-- Your real photo inside the circle (file: assets/images/profile-cutout.png) -->
+          <div class="tf__photo">
+            <img src="./assets/images/profile-cutout.png" alt="Sudhir Kumar – Data Analyst" width="648" height="816" />
+          </div>
+
+          <!-- 4 floating tech icons: Code · Analytics · Database · AI -->
+          <div class="tf__tile tf__tile--code" aria-label="Code">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#4fe3ff" stroke-width="4.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15,14 5,24 15,34" /><polyline points="33,14 43,24 33,34" /><line x1="27" y1="10" x2="21" y2="38" /></svg>
+          </div>
+          <div class="tf__tile tf__tile--chart" aria-label="Analytics">
+            <svg viewBox="0 0 48 48" fill="#2fdcff"><rect x="7" y="9" width="7" height="30" rx="1.5" /><rect x="17" y="22" width="7" height="17" rx="1.5" /><rect x="27" y="17" width="7" height="22" rx="1.5" /><rect x="37" y="9" width="5" height="30" rx="1.5" /></svg>
+          </div>
+          <div class="tf__tile tf__tile--db" aria-label="Database">
+            <svg viewBox="0 0 48 48"><g fill="#c9f6ff"><ellipse cx="24" cy="10" rx="15" ry="5.5" /><path d="M9 14.5c0 3 6.7 5.5 15 5.5s15-2.500 15-5.500v5c0 3-6.700 5.500-15 5.500S9 22.500 9 19.500z" /><path d="M9 24c0 3 6.700 5.500 15 5.500s15-2.500 15-5.500v5c0 3-6.700 5.500-15 5.500S9 32 9 29z" /><path d="M9 33.500c0 3 6.700 5.500 15 5.500s15-2.500 15-5.500v3.500c0 3-6.700 5.500-15 5.500S9 40 9 37z" /></g></svg>
+          </div>
+          <div class="tf__tile tf__tile--ai" aria-label="AI">
+            <svg viewBox="0 0 48 48" fill="none" stroke="#e8fbff" stroke-width="2.400" stroke-linecap="round"><rect x="11" y="11" width="26" height="26" rx="4" /><path d="M17 5v6M24 5v6M31 5v6M17 37v6M24 37v6M31 37v6M5 17h6M5 24h6M5 31h6M37 17h6M37 24h6M37 31h6" /><text x="24" y="29.500" text-anchor="middle" font-family="Inter,Arial,sans-serif" font-weight="800" font-size="14" fill="#e8fbff" stroke="none">AI</text></svg>
+          </div>
+
         </div>
       </div>
 
@@ -184,7 +235,7 @@
 
         <!-- 3 professional highlight badges -->
         <div class="about__badges">
-          <div class="pill-badge"><i class="fas fa-magnifying-glass-chart"></i><span>Data<br />Analysis</span></div>
+          <div class="pill-badge"><i class="fas fa-chart-column"></i><span>Data<br />Analysis</span></div>
           <div class="pill-badge"><i class="fas fa-brain"></i><span>Machine<br />Learning</span></div>
           <div class="pill-badge"><i class="fas fa-layer-group"></i><span>Business<br />Intelligence</span></div>
         </div>
@@ -232,7 +283,7 @@
         </div>
 
         <div class="exp-head">
-          <span class="exp-head__icon"><i class="fas fa-user-graduate"></i></span>
+          <span class="exp-head__icon"><i class="fas fa-graduation-cap"></i></span>
           <div>
             <h3 class="exp-head__title">Data Analytics Intern</h3>
             <p class="exp-head__meta">Internshala &nbsp;|&nbsp; Aug 2025 – Nov 2025</p>
@@ -358,6 +409,8 @@
 
       <div class="cards-grid cards-grid--3">
 
+        <!-- Banner = your PROJECT SCREENSHOT (best size 1280x720, ratio 16:9). It is shown big, uncropped. -->
+
         <!-- ---------- PROJECT 1 : NPL ---------- -->
         <article class="card card--project reveal">
           <div class="card__thumb"><img src="./assets/images/project-npl.svg" alt="NPL – Nagirto Premier League" loading="lazy" /></div>
@@ -421,7 +474,7 @@
              To show them again: delete the comment-open and comment-close marker lines around the blocks.
              (images loc.png / hms.png are already inside assets/images/)
              ============================================================= -->
-        <!--
+        
         <article class="card card--project reveal">
           <div class="card__thumb"><img src="./assets/images/loc.png" alt="Local Job Finder" loading="lazy" /></div>
           <div class="card__body">
@@ -453,7 +506,7 @@
             </div>
           </div>
         </article>
-        -->
+        
 
         <!-- =============================================================
              PROJECT CARD TEMPLATE  (copy → paste above this comment → edit)
@@ -494,10 +547,12 @@
 
       <div class="cards-grid cards-grid--4">
 
+        <!-- Banner = your CERTIFICATE IMAGE (best size 1200x800, ratio 3:2). Company logo is already printed on the certificate. -->
+
         <!-- ---------- CERT 1 : Oracle ---------- -->
         <article class="card card--cert reveal">
           <div class="card__thumb">
-            <img src="./assets/certificates/oracle.svg" alt="Oracle" loading="lazy" />
+            <img class="cert-img" src="./assets/certificates/cert-oracle.jpg" alt="Oracle Cloud Data Science Professional certificate" loading="lazy" />
             <i class="fas fa-medal card__medal"></i>
           </div>
           <div class="card__body">
@@ -515,7 +570,7 @@
         <!-- ---------- CERT 2 : IBM ---------- -->
         <article class="card card--cert reveal">
           <div class="card__thumb">
-            <img src="./assets/certificates/ibm.svg" alt="IBM" loading="lazy" />
+            <img class="cert-img" src="./assets/certificates/cert-ibm-python.jpg" alt="Python 101 for Data Science certificate" loading="lazy" />
             <i class="fas fa-medal card__medal"></i>
           </div>
           <div class="card__body">
@@ -533,7 +588,7 @@
         <!-- ---------- CERT 3 : Simplilearn – Data Analytics ---------- -->
         <article class="card card--cert reveal">
           <div class="card__thumb">
-            <img src="./assets/certificates/simplilearn.svg" alt="Simplilearn" loading="lazy" />
+            <img class="cert-img" src="./assets/certificates/cert-data-analytics.jpg" alt="Introduction to Data Analytics certificate" loading="lazy" />
             <i class="fas fa-medal card__medal"></i>
           </div>
           <div class="card__body">
@@ -551,7 +606,7 @@
         <!-- ---------- CERT 4 : Microsoft Excel (via Simplilearn) ---------- -->
         <article class="card card--cert reveal">
           <div class="card__thumb">
-            <img src="./assets/certificates/microsoft.svg" alt="Microsoft" loading="lazy" />
+            <img class="cert-img" src="./assets/certificates/cert-excel.jpg" alt="Introduction to MS Excel certificate" loading="lazy" />
             <i class="fas fa-medal card__medal"></i>
           </div>
           <div class="card__body">
@@ -570,23 +625,26 @@
              OTHER REAL CERTIFICATE FROM YOUR OLD SITE (hidden). To show: remove the
              comment-open and comment-close marker lines around the block.
              ============================================================= -->
-        <!--
+        
         <article class="card card--cert reveal">
-          <div class="card__thumb"><img src="./assets/images/Codeninja.png" alt="Coding Ninjas" loading="lazy" /><i class="fas fa-medal card__medal"></i></div>
+          <div class="card__thumb">
+            <img class="cert-img" src="./assets/certificates/cert-hackathon.jpg" alt="Tech Blitz Hackathon certificate" loading="lazy" />
+            <i class="fas fa-medal card__medal"></i>
+          </div>
           <div class="card__body">
             <h3 class="card__title">Tech Blitz Hackathon</h3>
             <ul class="dot-list"><li>Issued by: Coding Ninjas</li><li>Year: 2025</li></ul>
             <div class="card__actions"><a href="https://drive.google.com/file/d/1vqHoRaqV1sSwVczg4bu_9H-Bg-CDAWn_/view?usp=sharing" target="_blank" rel="noopener" class="btn-sm btn-sm--accent btn-sm--wide">View Credential <i class="fas fa-arrow-up-right-from-square"></i></a></div>
           </div>
         </article>
-        -->
+        
 
         <!-- =============================================================
              CERTIFICATE CARD TEMPLATE  (copy → paste above this comment → edit)
              =============================================================
         <article class="card card--cert reveal">
           <div class="card__thumb">
-            <img src="./assets/certificates/YOUR-LOGO.svg" alt="Provider" loading="lazy" />
+            <img class="cert-img" src="./assets/certificates/YOUR-CERTIFICATE.jpg" alt="Certificate name" loading="lazy" />
             <i class="fas fa-medal card__medal"></i>
           </div>
           <div class="card__body">

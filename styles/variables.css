@@ -55,7 +55,7 @@
 
   /* ---------- Layout ---------- */
   --nav-height: 72px;
-  --page-max: 1280px;
+  --page-max: 1440px;
   --page-gutter: clamp(14px, 2vw, 28px);
   --gap: 22px;
 

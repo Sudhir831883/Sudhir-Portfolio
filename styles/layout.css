@@ -76,12 +76,15 @@ body[data-theme="light"] .navbar.is-scrolled { box-shadow: 0 10px 26px rgba(20, 
   position: relative;
   isolation: isolate;
   container-type: inline-size;          /* hero text scales with hero width (cqw) */
-  min-height: 410px;
+  /* Home ≈ one screen: leaves ~170px so the About card shows right below the hero.
+     Want About even higher? Increase the 170px.  Lower? Decrease it. */
+  min-height: calc(100vh - var(--nav-height) - 170px);                     /* fallback */
+  min-height: clamp(560px, calc(100svh - var(--nav-height) - 170px), 700px);
   display: grid;
-  grid-template-columns: minmax(0, 1.12fr) minmax(0, 0.82fr) 190px;
+  grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr) 210px;
   column-gap: 24px;
   align-items: stretch;
-  padding: 6px 0 0;
+  padding: 0 0 10px;
 }
 .hero__text {
   position: relative; z-index: 3;
@@ -91,23 +94,19 @@ body[data-theme="light"] .navbar.is-scrolled { box-shadow: 0 10px 26px rgba(20, 
 .hero__actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 26px; }
 .hero__socials { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 24px; }
 
-/* Portrait column */
-.hero__visual { position: relative; z-index: 2; min-height: 380px; }
-.portrait { position: absolute; inset: 14px 0 0 0; z-index: 2; }
-.portrait__frame { position: absolute; left: 50%; top: 0; width: min(74%, 300px); transform: translateX(-50%); z-index: 1; }
-.portrait__img {
-  position: absolute; left: 50%; bottom: 0; z-index: 2;
-  height: 100%; width: auto; max-width: none;
-  transform: translateX(-50%);
-  filter: var(--portrait-shadow);
-  object-fit: contain; object-position: bottom center;
+/* Portrait column – TECH FRAME (circular photo + HUD rings + 4 floating icons)
+   Everything is positioned in % of a square "stage", so it scales perfectly */
+.hero__visual { position: relative; z-index: 2; min-height: 520px; }
+.tf {
+  position: absolute; left: 50%; top: 50%; z-index: 2;
+  width: min(100%, 640px, max(420px, calc(100svh - var(--nav-height) - 170px))); aspect-ratio: 1 / 1;
+  transform: translate(-50%, -50%);
 }
-.hero__chart { position: absolute; z-index: 5; right: 2%; bottom: 34px; width: 160px; }
 
 /* Stat cards column */
 .hero__stats {
   position: relative; z-index: 4;
-  display: flex; flex-direction: column; justify-content: center; gap: 14px;
+  display: flex; flex-direction: column; justify-content: center; gap: 18px;
   padding: 18px 0 40px;
 }
 
@@ -121,7 +120,7 @@ body[data-theme="light"] .navbar.is-scrolled { box-shadow: 0 10px 26px rgba(20, 
   -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 66%, transparent 100%);
   mask-image: linear-gradient(180deg, transparent 0, #000 14%, #000 66%, transparent 100%);
 }
-.hero__wave { position: absolute; left: -3%; bottom: 0; width: 106%; height: 62%; }
+.hero__wave { position: absolute; left: -3%; bottom: 0; width: 106%; height: 340px; }
 
 /* =====================================================================
    ABOUT  (full-width horizontal card – text left, highlight badges right)
